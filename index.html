@@ -97,30 +97,30 @@
         }
 
         .my-tops-btn {
-            display: none; align-items: center; justify-content: center; gap: 8px;
+            display: none; align-items: center; justify-content: center; gap: 7px;
             background: linear-gradient(135deg, rgba(255, 215, 0, 0.14) 0%, rgba(255, 165, 0, 0.08) 100%);
             color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.5);
-            padding: 10px 18px; border-radius: 30px;
-            font-family: var(--font-title); font-weight: 700; font-size: 14px;
-            cursor: pointer; transition: all 0.3s ease;
+            padding: 4px 14px; border-radius: 20px;
+            font-family: var(--font-title); font-weight: 700; font-size: 13px;
+            cursor: pointer; transition: all 0.25s ease;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 0 10px rgba(255, 215, 0, 0.08);
             text-shadow: 0 0 8px rgba(255, 215, 0, 0.45);
-            height: 52px; box-sizing: border-box;
+            height: 36px; line-height: 1; box-sizing: border-box;
         }
         .my-tops-btn:hover {
             background: linear-gradient(135deg, #ffd700 0%, #ffb700 100%);
-            color: var(--bg-deep); border-color: #ffd700;
+            color: #130f1c; border-color: #ffd700;
             box-shadow: 0 0 18px rgba(255, 215, 0, 0.55);
-            text-shadow: none; transform: translateY(-2px);
+            text-shadow: none; transform: translateY(-1px);
         }
         .my-tops-btn .tops-count-pill {
-            background: rgba(19, 15, 28, 0.75); color: #ffd700;
+            background: rgba(19, 15, 28, 0.78); color: #ffd700;
             font-family: var(--font-text); font-size: 11px; font-weight: 900;
             padding: 2px 7px; border-radius: 10px; border: 1px solid rgba(255, 215, 0, 0.4);
-            transition: all 0.3s ease;
+            line-height: 1.1; transition: all 0.25s ease;
         }
         .my-tops-btn:hover .tops-count-pill {
-            background: var(--bg-deep); color: #ffd700; border-color: transparent;
+            background: #130f1c; color: #ffd700; border-color: transparent;
         }
 
         .creator-badge {
@@ -207,6 +207,18 @@
             color: var(--bg-deep);
             box-shadow: 0 0 15px rgba(255, 143, 163, 0.4);
         }
+
+        /* Всплывающее уведомление */
+        .site-toast {
+            position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+            background: rgba(19, 15, 28, 0.96); color: var(--warm-star);
+            border: 1.5px solid rgba(252, 232, 161, 0.65); border-radius: 16px;
+            padding: 12px 22px; font-family: var(--font-text); font-size: 14px; font-weight: 700;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 18px rgba(252, 232, 161, 0.25);
+            z-index: 4000; opacity: 0; pointer-events: none; transition: all 0.28s ease;
+            text-align: center; max-width: 90vw;
+        }
+        .site-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; table-layout: fixed; }
         th {
@@ -955,22 +967,22 @@
     <div class="container">
         <div class="content-wrapper">
             <div class="header">
-                <a href="https://cherteya.github.io/lists/" class="back-btn">
+                <a href="https://cherteya.github.io/lists/" id="backToListsBtn" class="back-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                     В Архивы
                 </a>
 
                 <div class="header-right-actions">
                     <button class="my-tops-btn" id="myTopsBtn" onclick="openTopsModal()" title="Открыть топ игр стримера">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
                         <span>Мои Топы</span>
                         <span class="tops-count-pill" id="myTopsCount">0</span>
                     </button>
 
-                    <div class="creator-badge" id="streamerBadge" onclick="window.open('https://twitch.tv/' + currentStreamerNick, '_blank')">
-                        <img src="https://static-cdn.jtvnw.net/user-default-pictures-uv/41780b5a-def8-11e9-94d9-784f43822e80-profile_image-70x70.png" id="cherteyaAvatar" alt="streamer">
+                    <div class="creator-badge" id="streamerBadge" onclick="openStreamerTwitch()">
+                        <img src="https://static-cdn.jtvnw.net/user-default-pictures-uv/41780b5a-def8-11e9-94d9-784f43822e80-profile_image-70x70.png" id="streamerAvatarImg" alt="streamer">
                         <div class="creator-info">
-                            <span class="creator-name" id="streamerNameText">cherteya</span>
+                            <span class="creator-name" id="streamerNameText">Streamer</span>
                         </div>
                     </div>
                 </div>
@@ -980,7 +992,7 @@
                 </div>
 
                 <div class="controls-panel">
-                    <a href="https://cherteya.github.io/wishlist/" class="wishlist-link-btn">
+                    <a href="https://cherteya.github.io/wishlist/" id="wishlistLinkBtn" class="wishlist-link-btn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
                         WishLIST
                     </a>
@@ -1003,7 +1015,7 @@
                         <option value="emotions">Слёзы / Сгорела</option>
                     </select>
 
-                    <button class="random-btn" onclick="openRandomGame()" title="Открыть случайную игру из текущего списка">
+                    <button class="random-btn" id="randomGameBtn" onclick="openRandomGame()" title="Выбрать случайную игру из очереди">
                         🎲 Случайная
                     </button>
 
@@ -1060,6 +1072,7 @@
     </div>
 </div>
 
+<!-- Модальное окно игры -->
 <div class="modal-overlay" id="movieModal" onclick="closeModal(event)">
     <div class="main-wrapper" style="pointer-events: none; height: 100%;">
         <div class="modal-girl-col">
@@ -1203,15 +1216,35 @@
         <div id="partsContainer" style="display: flex; flex-direction: column; gap: 8px; max-height: 50vh; overflow-y: auto; padding-right: 5px;"></div>
     </div>
 </div>
+
+<div class="site-toast" id="siteToast"></div>
+
 <script>
     let rawMoviesData = [];
     let currentViewData = [];
     let currentModalMovie = null;
-    let currentStreamerNick = 'cherteya';
+    let currentStreamerNick = '';
+    let showRandomBtn = true;
+    let randomExcludeStreamer = false;
     let viewMode = localStorage.getItem('siteViewModeGames') || 'list';
     let modalMediaItems = [];
     let currentLightboxIndex = 0;
     let hlsInstance = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+        const el = document.getElementById('siteToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function openStreamerTwitch() {
+        if (!currentStreamerNick) return;
+        window.open('https://twitch.tv/' + encodeURIComponent(currentStreamerNick), '_blank');
+    }
 
     function normE(str) {
         return (str || '').toLowerCase().replace(/ё/g, 'е');
@@ -1404,7 +1437,8 @@
         const container = document.getElementById('topsListContainer');
         const subtitle = document.getElementById('topsModalSubtitle');
         if (subtitle) {
-            subtitle.textContent = `Любимые игры ${currentStreamerNick} • Всего в топе: ${tops.length}`;
+            const ownerLabel = currentStreamerNick ? currentStreamerNick : 'стримера';
+            subtitle.textContent = `Любимые игры ${ownerLabel} • Всего в топе: ${tops.length}`;
         }
 
         container.innerHTML = tops.map((entry, idx) => {
@@ -1523,14 +1557,21 @@
         renderView();
     }
 
+    // Случайный выбор ТОЛЬКО из игр «В очереди» (с учётом флага исключения стримера)
     function openRandomGame() {
-        if (!currentViewData || currentViewData.length === 0) return;
-        const rndIdx = Math.floor(Math.random() * currentViewData.length);
-        openModal(rndIdx);
-    }
-
-    function jumpToTopFilter() {
-        openTopsModal();
+        let pool = rawMoviesData.filter(m => m.status === 'В очереди');
+        if (randomExcludeStreamer && currentStreamerNick) {
+            const streamerLower = currentStreamerNick.toLowerCase();
+            pool = pool.filter(m => (m.requestedBy || '').replace('@', '').trim().toLowerCase() !== streamerLower);
+        }
+        if (pool.length === 0) {
+            showToast(randomExcludeStreamer
+                ? '🎲 В очереди нет зрительских игр для случайного выбора!'
+                : '🎲 В очереди сейчас нет игр для случайного выбора!');
+            return;
+        }
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        openModalByMovieObj(chosen);
     }
 
     function getSafePoster(url) { return (!url || url.includes('via.placeholder.com')) ? fallbackPosterUrl : url; }
@@ -1564,15 +1605,24 @@
     }
 
     async function loadCreatorAvatars(streamerNick) {
-        try {
-            const login = (streamerNick || 'cherteya').replace('@', '').trim().toLowerCase();
-            const res1 = await fetch(`https://api.ivr.fi/v2/twitch/user?login=${encodeURIComponent(login)}`);
-            const data1 = await res1.json();
-            if (data1 && data1.length > 0 && data1[0].logo) {
-                const pAv = document.getElementById('cherteyaAvatar');
-                if (pAv) pAv.src = data1[0].logo.replace('300x300', '150x150');
-            }
-        } catch (e) { }
+        const cleanStreamer = (streamerNick || '').replace('@', '').trim();
+        const badgeEl = document.getElementById('streamerBadge');
+        const nameEl = document.getElementById('streamerNameText');
+
+        if (cleanStreamer) {
+            if (nameEl) nameEl.textContent = cleanStreamer;
+            if (badgeEl) badgeEl.style.display = 'flex';
+            try {
+                const res1 = await fetch(`https://api.ivr.fi/v2/twitch/user?login=${encodeURIComponent(cleanStreamer.toLowerCase())}`);
+                const data1 = await res1.json();
+                if (data1 && data1.length > 0 && data1[0].logo) {
+                    const pAv = document.getElementById('streamerAvatarImg');
+                    if (pAv) pAv.src = data1[0].logo.replace('300x300', '150x150');
+                }
+            } catch (e) { }
+        } else {
+            if (badgeEl) badgeEl.style.display = 'none';
+        }
 
         try {
             const res2 = await fetch('https://api.ivr.fi/v2/twitch/user?login=madman1408');
@@ -1640,11 +1690,24 @@
             const data = await response.json();
             rawMoviesData = [];
 
-            if (data && data._metadata_ && data._metadata_.streamer) {
-                currentStreamerNick = data._metadata_.streamer.replace('@', '').trim();
-                const nameEl = document.getElementById('streamerNameText');
-                if (nameEl) nameEl.textContent = currentStreamerNick;
+            const meta = (data && data._metadata_) ? data._metadata_ : {};
+            currentStreamerNick = (meta.streamer || '').replace('@', '').trim();
+
+            if (typeof meta.showRandomBtn === 'boolean') showRandomBtn = meta.showRandomBtn;
+            if (typeof meta.randomExcludeStreamer === 'boolean') randomExcludeStreamer = meta.randomExcludeStreamer;
+
+            const randomBtnEl = document.getElementById('randomGameBtn');
+            if (randomBtnEl) randomBtnEl.style.display = showRandomBtn ? 'inline-flex' : 'none';
+
+            if (meta.wishlistUrl) {
+                const wlBtn = document.getElementById('wishlistLinkBtn');
+                if (wlBtn) wlBtn.href = meta.wishlistUrl;
             }
+            if (meta.listsUrl) {
+                const bkBtn = document.getElementById('backToListsBtn');
+                if (bkBtn) bkBtn.href = meta.listsUrl;
+            }
+
             loadCreatorAvatars(currentStreamerNick);
 
             if (Array.isArray(data)) {
@@ -1799,8 +1862,7 @@
             else renderGridMode(renderArea);
         }
     }
-
-    function renderTableMode(renderArea) {
+	function renderTableMode(renderArea) {
         let tableHTML = `
             <table>
                 <thead>

@@ -1,8 +1,10 @@
 {
   "_metadata_": {
     "streamer": "cherteya",
-    "lastUpdated": "27.11.2026 01:07",
-    "isOnlineBtnVisible": true
+    "lastUpdated": "27.11.2026 16:28",
+    "isOnlineBtnVisible": true,
+    "showRandomBtn": true,
+    "randomExcludeStreamer": false
   },
   "cherteya": [
     {
