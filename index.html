@@ -1666,15 +1666,27 @@
         if (!bar || rawMoviesData.length === 0) return;
 
         const total = rawMoviesData.length;
-        const inQueue = rawMoviesData.filter(m => m.status === 'В очереди' || m.status === 'Играем').length;
+        const playing = rawMoviesData.filter(m => m.status === 'Играем').length;
+        const inQueue = rawMoviesData.filter(m => !m.status || m.status === 'В очереди').length;
         const completed = rawMoviesData.filter(m => m.status === 'Пройдено').length;
+        const dropped = rawMoviesData.filter(m => m.status === 'Бросила' || m.status === 'Брошено').length;
+        const tried = rawMoviesData.filter(m => m.status === 'Попробовала').length;
         const inTop = rawMoviesData.filter(m => m.isTop === true).length;
 
-        let html = `
-            <span class="stat-pill">🎮 Всего: <strong>${total}</strong></span>
+        let html = `<span class="stat-pill">🎮 Всего: <strong>${total}</strong></span>`;
+        if (playing > 0) {
+            html += `<span class="stat-pill" style="border-color: rgba(255, 215, 0, 0.35);">▶️ Играем: <strong style="color: #ffd700;">${playing}</strong></span>`;
+        }
+        html += `
             <span class="stat-pill">📌 В очереди: <strong>${inQueue}</strong></span>
             <span class="stat-pill">🏁 Пройдено: <strong>${completed}</strong></span>
         `;
+        if (dropped > 0) {
+            html += `<span class="stat-pill" style="border-color: rgba(255, 74, 74, 0.4);">🛑 Брошено: <strong style="color: #ff6b6b;">${dropped}</strong></span>`;
+        }
+        if (tried > 0) {
+            html += `<span class="stat-pill" style="border-color: rgba(192, 132, 252, 0.4);">👀 Пробовала: <strong style="color: #d8b4fe;">${tried}</strong></span>`;
+        }
         if (inTop > 0) {
             html += `<span class="stat-pill top-pill" onclick="openTopsModal()" title="Открыть мои топы">👑 В топе: <strong>${inTop}</strong></span>`;
         }
