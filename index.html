@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WishLIST</title>
+    <title>Игровая</title>
     <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700;900&family=Nunito:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -25,8 +25,6 @@
             --font-text: 'Nunito', sans-serif;
         }
 
-        *, *::before, *::after { box-sizing: border-box; }
-
         body {
             background-color: #70e2a3;
             background-image: url('background.webp');
@@ -45,8 +43,6 @@
         .girl-img { position: absolute; height: 650px; top: -325px; filter: drop-shadow(0 8px 25px rgba(0,0,0,0.5)); }
         .left-img { right: -185px; }
         .right-img { left: -175px; top: -365px; }
-
-        @media (max-width: 1550px) { .girl-col { display: none; } }
 
         .container {
             width: 100%; max-width: 1150px; min-height: 80vh;
@@ -95,10 +91,42 @@
         }
         .back-btn:hover { background: var(--mint-main); color: var(--bg-deep); box-shadow: 0 0 15px rgba(92, 242, 138, 0.5); }
 
+        .header-right-actions {
+            position: absolute; top: 20px; right: 30px;
+            display: flex; align-items: center; gap: 12px; z-index: 10;
+        }
+
+        .my-tops-btn {
+            display: none; align-items: center; justify-content: center; gap: 7px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.14) 0%, rgba(255, 165, 0, 0.08) 100%);
+            color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.5);
+            padding: 4px 14px; border-radius: 20px;
+            font-family: var(--font-title); font-weight: 700; font-size: 13px;
+            cursor: pointer; transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 0 10px rgba(255, 215, 0, 0.08);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.45);
+            height: 36px; line-height: 1; box-sizing: border-box;
+        }
+        .my-tops-btn:hover {
+            background: linear-gradient(135deg, #ffd700 0%, #ffb700 100%);
+            color: #130f1c; border-color: #ffd700;
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.55);
+            text-shadow: none; transform: translateY(-1px);
+        }
+        .my-tops-btn .tops-count-pill {
+            background: rgba(19, 15, 28, 0.78); color: #ffd700;
+            font-family: var(--font-text); font-size: 11px; font-weight: 900;
+            padding: 2px 7px; border-radius: 10px; border: 1px solid rgba(255, 215, 0, 0.4);
+            line-height: 1.1; transition: all 0.25s ease;
+        }
+        .my-tops-btn:hover .tops-count-pill {
+            background: #130f1c; color: #ffd700; border-color: transparent;
+        }
+
         .creator-badge {
-            position: absolute; top: 20px; right: 30px; display: flex; align-items: center; gap: 10px;
+            display: flex; align-items: center; gap: 10px;
             background: rgba(34, 24, 54, 0.6); padding: 6px 12px 6px 6px; cursor: pointer;
-            transition: all 0.3s ease; opacity: 0.9; border-radius: 30px; border: 1px solid rgba(92, 242, 138, 0.2); z-index: 10;
+            transition: all 0.3s ease; opacity: 0.9; border-radius: 30px; border: 1px solid rgba(92, 242, 138, 0.2);
         }
         .creator-badge:hover { opacity: 1; background: rgba(92, 242, 138, 0.1); border-color: var(--mint-main); box-shadow: 0 0 15px rgba(92, 242, 138, 0.3); }
         .creator-badge img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--mint-main); transition: all 0.3s ease; }
@@ -110,7 +138,7 @@
         .controls-panel { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 5px; }
 
         .stats-bar {
-            display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center;
+            display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: center;
             margin-top: 14px; font-size: 12px; color: var(--text-muted); font-weight: 700;
         }
         .stat-pill {
@@ -118,16 +146,17 @@
             padding: 4px 12px; border-radius: 14px; display: inline-flex; align-items: center; gap: 6px;
         }
         .stat-pill strong { color: var(--mint-light); font-weight: 900; }
-        .stat-pill.discount-stat { border-color: rgba(92, 242, 138, 0.45); cursor: pointer; transition: all 0.25s ease; }
-        .stat-pill.discount-stat strong { color: var(--mint-main); }
-        .stat-pill.discount-stat:hover { background: rgba(92, 242, 138, 0.15); border-color: var(--mint-main); transform: translateY(-1px); }
+        .stat-pill.top-pill { border-color: rgba(255, 215, 0, 0.35); cursor: pointer; transition: all 0.25s ease; }
+        .stat-pill.top-pill strong { color: #ffd700; }
+        .stat-pill.top-pill:hover { background: rgba(255, 215, 0, 0.15); border-color: #ffd700; transform: translateY(-1px); }
 
         .search-box, .sort-select {
             background: rgba(19, 15, 28, 0.6); border: 1px solid rgba(92, 242, 138, 0.3); border-radius: 20px;
             padding: 0 16px; color: var(--mint-light); font-size: 15px; font-family: var(--font-text);
-            outline: none; transition: all 0.3s ease; text-align: left; height: 40px;
+            outline: none; transition: all 0.3s ease; text-align: left;
+            box-sizing: border-box; height: 40px;
         }
-        .search-box { width: 240px; }
+        .search-box { width: 210px; }
         .search-box::placeholder { color: var(--text-muted); }
         .search-box:focus, .sort-select:focus { border-color: var(--mint-main); color: #fff; box-shadow: 0 0 12px rgba(92, 242, 138, 0.2); }
 
@@ -142,7 +171,7 @@
             background: rgba(92, 242, 138, 0.1); border: 1px solid var(--mint-main); border-radius: 20px;
             padding: 0 18px; color: var(--mint-main); font-size: 15px; font-family: var(--font-title); font-weight: 700;
             cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px;
-            height: 40px;
+            box-sizing: border-box; height: 40px;
         }
         .view-toggle-btn:hover { background: var(--mint-main); color: var(--bg-deep); box-shadow: 0 0 15px rgba(92, 242, 138, 0.4); }
 
@@ -150,10 +179,36 @@
             background: rgba(252, 232, 161, 0.1); border: 1px solid rgba(252, 232, 161, 0.5); border-radius: 20px;
             padding: 0 14px; color: var(--warm-star); font-size: 14px; font-family: var(--font-title); font-weight: 700;
             cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            height: 40px;
+            box-sizing: border-box; height: 40px;
         }
         .random-btn:hover { background: var(--warm-star); color: var(--bg-deep); box-shadow: 0 0 15px rgba(252, 232, 161, 0.45); }
 
+        .wishlist-link-btn {
+            background: rgba(255, 143, 163, 0.1);
+            border: 1px solid var(--cute-pink);
+            border-radius: 20px;
+            padding: 0 20px 0 18px;
+            color: var(--cute-pink);
+            font-size: 15px;
+            font-family: var(--font-title);
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-sizing: border-box;
+            height: 40px;
+        }
+        .wishlist-link-btn:hover {
+            background: var(--cute-pink);
+            color: var(--bg-deep);
+            box-shadow: 0 0 15px rgba(255, 143, 163, 0.4);
+        }
+
+        /* Всплывающее уведомление */
         .site-toast {
             position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
             background: rgba(19, 15, 28, 0.96); color: var(--warm-star);
@@ -172,21 +227,16 @@
             position: sticky; top: 0; z-index: 20; background: rgba(34, 24, 54, 0.95); backdrop-filter: blur(10px);
         }
         td { padding: 20px 15px; vertical-align: top; border-bottom: 1px dashed rgba(92, 242, 138, 0.15); }
+
         tr:last-child td { border-bottom: none; }
-
-        .col-poster { width: 160px; min-width: 160px; text-align: center; }
-        .col-desc { width: 100%; text-align: left; position: relative; z-index: 1; overflow: hidden; }
-        .col-date { width: 145px; min-width: 145px; text-align: center; }
-        .col-price { width: 155px; min-width: 155px; text-align: center; }
-        .col-links { width: 145px; min-width: 145px; text-align: center; }
-        .col-donate { width: 180px; min-width: 180px; text-align: center; }
-
+        td:nth-child(1), td:nth-child(3), td:nth-child(4), td:nth-child(5), td:nth-child(6) { text-align: center; }
         tr.movie-row { cursor: pointer; transition: all 0.3s ease; position: relative; }
         tr.movie-row:hover { background-color: rgba(92, 242, 138, 0.04); }
-        td.col-desc::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 25% 50%, rgba(92, 242, 138, 0.05) 0%, transparent 70%); z-index: -1; pointer-events: none; transition: opacity 0.3s ease; opacity: 0; }
-        tr.movie-row:hover td.col-desc::before { opacity: 1; }
+        td:nth-child(2) { text-align: left; position: relative; z-index: 1; overflow: hidden; }
+        td:nth-child(2)::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 25% 50%, rgba(92, 242, 138, 0.05) 0%, transparent 70%); z-index: -1; pointer-events: none; transition: opacity 0.3s ease; opacity: 0; }
+        tr.movie-row:hover td:nth-child(2)::before { opacity: 1; }
 
-        .poster-wrapper { width: 140px; height: 210px; overflow: hidden; margin: 0 auto; box-shadow: 0 8px 20px rgba(0,0,0,0.5); border: 2px solid rgba(92, 242, 138, 0.4); border-radius: 12px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); background: var(--bg-deep); }
+        .poster-wrapper { width: 140px; height: 210px; overflow: hidden; margin: 0 auto; box-shadow: 0 8px 20px rgba(0,0,0,0.5); border: 2px solid rgba(92, 242, 138, 0.4); border-radius: 12px; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); background: var(--bg-deep); position: relative; }
         .poster-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
         tr.movie-row:has(.poster-wrapper:hover) .poster-wrapper { box-shadow: 0 12px 25px rgba(92, 242, 138, 0.3); border-color: var(--mint-main); }
 
@@ -201,6 +251,7 @@
         .copy-btn:hover { background: var(--mint-main); color: var(--bg-deep); box-shadow: 0 0 10px rgba(92, 242, 138, 0.5); }
 
         .badges-container { display: flex; align-items: center; gap: 8px; margin: 2px 0; flex-wrap: wrap; }
+        .content-type-badge { background: var(--mint-main); color: var(--bg-deep); padding: 3px 10px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-text); border-radius: 12px; box-shadow: 0 2px 8px rgba(92, 242, 138, 0.3); }
         .outline-badge { border: 1px solid rgba(92, 242, 138, 0.5); color: var(--mint-light); padding: 3px 10px; font-size: 11px; font-weight: 700; background: rgba(92, 242, 138, 0.05); border-radius: 12px; font-family: var(--font-text); letter-spacing: 0.5px; text-decoration: none; }
 
         .metacritic-badge { border-color: rgba(255, 215, 0, 0.55); color: #ffd700; background: rgba(255, 215, 0, 0.08); transition: all 0.25s ease; }
@@ -214,95 +265,38 @@
         }
         .card-discount-badge {
             background: linear-gradient(135deg, #278c47 0%, #5cf28a 100%);
-            color: var(--bg-deep); padding: 3px 7px; border-radius: 8px; font-size: 10px; font-weight: 900;
-            letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(0,0,0,0.65);
+            color: var(--bg-deep); padding: 3px 6px; border-radius: 8px; font-size: 9px; font-weight: 900;
+            letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(0,0,0,0.6);
         }
-        .old-price-strike { text-decoration: line-through; opacity: 0.55; font-size: 11px; margin-right: 5px; font-weight: 600; }
+        .old-price-strike {
+            text-decoration: line-through; opacity: 0.55; font-size: 11px; margin-right: 5px; font-weight: 600;
+        }
 
-        .movie-genres { font-size: 14px; color: #fff; font-weight: 600; opacity: 0.9; }
+        .top-rank-badge {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.22) 0%, rgba(255, 165, 0, 0.16) 100%) !important;
+            border: 1px solid #ffd700 !important;
+            color: #ffd700 !important;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.65) !important;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.35), inset 0 0 8px rgba(255, 215, 0, 0.18) !important;
+            font-weight: 900 !important;
+        }
 
-        .movie-overview-wrapper, .movie-review-wrapper { margin-top: 4px; max-height: 48px; overflow: hidden; transition: max-height 0.3s ease; cursor: pointer; user-select: none; -webkit-user-select: none; }
-        .movie-overview-text { font-size: 15px; line-height: 1.6; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; transition: color 0.3s; }
-        .movie-review-text { font-size: 14px; line-height: 1.5; color: var(--mint-light); font-style: italic; border-left: 2px solid var(--mint-main); padding: 4px 10px; background: rgba(92, 242, 138, 0.05); border-radius: 0 8px 8px 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; transition: color 0.3s, background-color 0.3s; }
+        .movie-genres { font-size: 14px; color: var(--mint-light); font-weight: 600; opacity: 0.9; }
+        .movie-studios-list { font-size: 12px; color: var(--warm-star); font-weight: 600; letter-spacing: 0.5px; margin-top: 2px; }
 
-        tr.movie-row:has(.poster-wrapper:hover) .movie-overview-wrapper, tr.movie-row:has(.poster-wrapper:hover) .movie-review-wrapper { max-height: 250px; }
-        tr.movie-row:has(.poster-wrapper:hover) .movie-overview-text { -webkit-line-clamp: 20; color: var(--text-main); }
-        tr.movie-row:has(.poster-wrapper:hover) .movie-review-text { -webkit-line-clamp: 20; color: #fff; background: rgba(92, 242, 138, 0.1); }
+        .requester-badge { display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; transition: transform 0.3s; margin: 0 auto; }
+        .requester-badge:hover .req-avatar { border-color: var(--mint-light); box-shadow: 0 0 15px rgba(92, 242, 138, 0.5); }
+        .requester-badge:hover .req-name { color: #fff; text-shadow: 0 0 8px rgba(92, 242, 138, 0.6); }
+        .req-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-title); font-size: 18px; color: var(--bg-deep); font-weight: 700; box-shadow: 0 4px 10px rgba(0,0,0,0.4); object-fit: cover; border: 2px solid var(--mint-main); transition: all 0.3s; background: var(--mint-light); }
+        .req-name { font-family: var(--font-text); font-size: 14px; font-weight: 700; color: var(--mint-light); transition: all 0.3s; }
 
-        .movie-overview-wrapper.expanded, .movie-review-wrapper.expanded { max-height: 1500px !important; }
-        .movie-overview-wrapper.expanded .movie-overview-text { -webkit-line-clamp: unset !important; color: var(--text-main); }
-        .movie-review-wrapper.expanded .movie-review-text { -webkit-line-clamp: unset !important; color: #fff; background: rgba(92, 242, 138, 0.15); }
+        .date-badge, .time-box { font-size: 14px; color: var(--mint-light); font-weight: 600; background: rgba(19, 15, 28, 0.8); border: 1px solid rgba(92, 242, 138, 0.2); padding: 6px 14px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); display: inline-flex; justify-content: center; align-items: center; gap: 6px; }
+        .date-badge { margin-top: 10px; }
 
-        .list-tabs-container { display: flex; gap: 8px; margin-top: 8px; margin-bottom: 4px; }
-        .list-tab-btn { background: rgba(19, 15, 28, 0.6); border: 1px dashed rgba(92, 242, 138, 0.3); color: var(--text-muted); padding: 2px 10px 2px 8px; border-radius: 12px; font-size: 10px; font-family: var(--font-title); font-weight: 700; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; }
-        .list-tab-btn:hover { border-color: var(--mint-main); color: var(--mint-light); }
-        .list-tab-btn.active { background: rgba(92, 242, 138, 0.15); border-color: var(--mint-main); border-style: solid; color: var(--mint-main); box-shadow: 0 0 10px rgba(92, 242, 138, 0.3); }
+        .badge-status { font-size: 11px; font-weight: 800; text-align: center; display: inline-flex; justify-content: center; align-items: center; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-text); color: var(--bg-deep); border-radius: 12px; padding: 4px 12px; margin-bottom: 8px; background: var(--mint-main); box-shadow: 0 2px 8px rgba(92, 242, 138, 0.4); min-width: 85px; }
 
-        .date-badge { font-size: 14px; color: #fff; font-weight: 600; background: rgba(19, 15, 28, 0.8); border: 1px solid rgba(92, 242, 138, 0.2); padding: 6px 14px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); display: inline-flex; justify-content: center; align-items: center; gap: 6px; margin-top: 10px; }
-
-        .steam-link-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: rgba(92, 242, 138, 0.15); color: var(--mint-main); border: 1px solid rgba(92, 242, 138, 0.3); padding: 3px 12px 2px 11px; border-radius: 12px; text-decoration: none; font-family: var(--font-text); font-size: 13px; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.2); width: 85%; }
+        .steam-link-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: rgba(92, 242, 138, 0.15); color: var(--mint-main); border: 1px solid rgba(92, 242, 138, 0.3); padding: 3px 12px 2px 11px; border-radius: 12px; text-decoration: none; font-family: var(--font-text); font-size: 13px; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.2); width: 85%; box-sizing: border-box; }
         .steam-link-btn:hover { background: var(--mint-main); color: var(--bg-deep); box-shadow: 0 0 12px rgba(92, 242, 138, 0.5); transform: translateY(-2px); }
-
-        .tg-link-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 3px 12px 2px 10px; border-radius: 12px; text-decoration: none; font-family: var(--font-text); font-size: 13px; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.2); width: 85%; }
-        .tg-link-btn:hover { background: #38bdf8; color: var(--bg-deep); box-shadow: 0 0 12px rgba(56, 189, 248, 0.5); transform: translateY(-2px); }
-        .tg-link-btn.review-link { background: rgba(252, 232, 161, 0.1); color: var(--warm-star); border-color: rgba(252, 232, 161, 0.35); }
-        .tg-link-btn.review-link:hover { background: var(--warm-star); color: var(--bg-deep); box-shadow: 0 0 12px rgba(252, 232, 161, 0.5); }
-
-        .play-link-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 3px 12px 2px 10px; border-radius: 12px; text-decoration: none; font-family: var(--font-text); font-size: 13px; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.2); width: 85%; margin-top: 4px; }
-        .play-link-btn.tg-rec, .play-link-btn.tg-post { background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
-        .play-link-btn.tg-rec:hover, .play-link-btn.tg-post:hover { background: #38bdf8; color: var(--bg-deep); box-shadow: 0 0 12px rgba(56, 189, 248, 0.5); transform: translateY(-2px); }
-        .play-link-btn.boosty { background: rgba(245, 130, 32, 0.1); color: #f58220; border: 1px solid rgba(245, 130, 32, 0.3); }
-        .play-link-btn.boosty:hover { background: #f58220; color: var(--bg-deep); box-shadow: 0 0 12px rgba(245, 130, 32, 0.5); transform: translateY(-2px); }
-        .play-link-btn.yt { background: rgba(255, 74, 74, 0.1); color: #ff4a4a; border: 1px solid rgba(255, 74, 74, 0.3); }
-        .play-link-btn.yt:hover { background: #ff4a4a; color: var(--bg-deep); box-shadow: 0 0 12px rgba(255, 74, 74, 0.5); transform: translateY(-2px); }
-
-        .play-modal-badge { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; cursor: pointer; transition: all 0.3s ease; }
-        .play-modal-badge.tg-rec, .play-modal-badge.tg-post { color: #38bdf8; border-color: rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.05); }
-        .play-modal-badge.tg-rec:hover, .play-modal-badge.tg-post:hover { background: #38bdf8; color: var(--bg-deep); box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
-        .play-modal-badge.boosty { color: #f58220; border-color: rgba(245, 130, 32, 0.5); background: rgba(245, 130, 32, 0.05); }
-        .play-modal-badge.boosty:hover { background: #f58220; color: var(--bg-deep); box-shadow: 0 0 10px rgba(245, 130, 32, 0.5); }
-        .play-modal-badge.yt { color: #ff4a4a; border-color: rgba(255, 74, 74, 0.5); background: rgba(255, 74, 74, 0.05); }
-        .play-modal-badge.yt:hover { background: #ff4a4a; color: var(--bg-deep); box-shadow: 0 0 10px rgba(255, 74, 74, 0.5); }
-
-        .card-actions-col { position: absolute; right: 8px; bottom: 8px; z-index: 16; display: flex; flex-direction: column; gap: 6px; align-items: center; }
-        .card-actions-col .card-copy-btn, .card-actions-col .card-tg-btn, .card-actions-col .card-play-btn { position: relative; right: auto; bottom: auto; margin: 0; }
-
-        .card-play-btn { background: rgba(19, 15, 28, 0.85); cursor: pointer; padding: 6px; border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; text-decoration: none; position: relative; }
-        .card-play-btn.yt { border: 1px solid rgba(255, 74, 74, 0.4); color: #ff4a4a; }
-        .card-play-btn.yt:hover { background: #ff4a4a; color: var(--bg-deep); box-shadow: 0 0 10px rgba(255, 74, 74, 0.5); }
-        .card-play-btn.boosty { border: 1px solid rgba(245, 130, 32, 0.4); color: #f58220; }
-        .card-play-btn.boosty:hover { background: #f58220; color: var(--bg-deep); box-shadow: 0 0 10px rgba(245, 130, 32, 0.5); }
-        .card-play-btn.tg, .card-play-btn.tg-post { border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; }
-        .card-play-btn.tg:hover, .card-play-btn.tg-post:hover { background: #38bdf8; color: var(--bg-deep); box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
-
-        /* Универсальные кнопки донатов (1, 2 или 3 слота с равномерным растяжением) */
-        .list-don-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 7px 10px; border-radius: 12px; text-decoration: none; font-family: var(--font-text);
-            font-size: 11px; font-weight: 800; transition: all 0.3s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-            width: 85%; text-transform: uppercase; letter-spacing: 0.5px; line-height: 1; white-space: nowrap;
-        }
-        .list-don-btn.don-slot-1 { background: rgba(245, 130, 32, 0.1); color: #f58220; border: 1px solid rgba(245, 130, 32, 0.3); }
-        .list-don-btn.don-slot-1:hover { background: #f58220; color: #130f1c; box-shadow: 0 0 12px rgba(245, 130, 32, 0.5); transform: translateY(-2px); }
-        .list-don-btn.don-slot-2 { background: rgba(68, 171, 79, 0.1); color: #44ab4f; border: 1px solid rgba(68, 171, 79, 0.3); }
-        .list-don-btn.don-slot-2:hover { background: #44ab4f; color: #130f1c; box-shadow: 0 0 12px rgba(68, 171, 79, 0.5); transform: translateY(-2px); }
-        .list-don-btn.don-slot-3 { background: rgba(255, 255, 255, 0.05); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); }
-        .list-don-btn.don-slot-3:hover { background: #ffffff; color: #000000; box-shadow: 0 0 12px rgba(255, 255, 255, 0.5); transform: translateY(-2px); }
-
-        .donate-buttons-grid { display: flex; flex-direction: row; gap: 8px; width: 100%; }
-        .donate-buttons-grid .don-btn,
-        .donate-buttons-grid .list-don-btn { flex: 1 1 0; width: auto; min-width: 0; }
-
-        .don-btn { display: flex; align-items: center; justify-content: center; height: 38px; border-radius: 10px; text-decoration: none; transition: all 0.3s ease; }
-        .don-btn svg { transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .don-btn:hover svg { transform: scale(1.22); }
-
-        .don-btn.don-slot-1 { background: rgba(245, 130, 32, 0.1); color: #f58220; border: 1px solid rgba(245, 130, 32, 0.3); }
-        .don-btn.don-slot-1:hover { background: #f58220; color: #130f1c; box-shadow: 0 0 12px rgba(245, 130, 32, 0.5); transform: translateY(-2px); }
-        .don-btn.don-slot-2 { background: rgba(68, 171, 79, 0.1); color: #44ab4f; border: 1px solid rgba(68, 171, 79, 0.3); }
-        .don-btn.don-slot-2:hover { background: #44ab4f; color: #130f1c; box-shadow: 0 0 12px rgba(68, 171, 79, 0.5); transform: translateY(-2px); }
-        .don-btn.don-slot-3 { background: rgba(255, 255, 255, 0.05); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); }
-        .don-btn.don-slot-3:hover { background: #ffffff; color: #000000; box-shadow: 0 0 12px rgba(255, 255, 255, 0.5); transform: translateY(-2px); }
 
         .movies-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; padding: 20px; }
 
@@ -331,21 +325,57 @@
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(to bottom, rgba(19,15,28,0.1) 40%, rgba(19,15,28,0.45) 100%);
             display: flex; flex-direction: column; justify-content: space-between; padding: 10px; z-index: 2;
-            pointer-events: none;
+            box-sizing: border-box;
         }
-        .card-badges-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; width: 100%; }
 
-        .card-content { padding: 14px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; z-index: 11; position: relative; flex-grow: 1; width: 100%; }
-        .card-title-container { height: 48px; display: flex; align-items: center; justify-content: center; width: 100%; margin-bottom: 4px; overflow: hidden; }
+        .card-badges-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; width: 100%; box-sizing: border-box; overflow: hidden; white-space: nowrap; }
+        .card-type-badge { background: var(--bg-velvet); border: 1px solid rgba(92, 242, 138, 0.5); padding: 3px 6px; border-radius: 8px; font-size: 8px; font-weight: 800; color: var(--mint-light); text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(0,0,0,0.6); max-width: 50%; overflow: hidden; text-overflow: ellipsis; }
+        .card-status { background: var(--mint-main); color: var(--bg-deep); padding: 3px 6px; border-radius: 8px; font-size: 8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(0,0,0,0.6); max-width: 65%; overflow: hidden; text-overflow: ellipsis; }
+
+        .card-bottom-badges { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; position: absolute; bottom: 10px; left: 10px; z-index: 12; }
+        .card-mini-badge { font-size: 10px; font-weight: 800; background: var(--bg-velvet); border: 1px solid rgba(92, 242, 138, 0.3); padding: 3px 8px; border-radius: 8px; display: flex; align-items: center; gap: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.6); }
+        .card-mini-badge.auction { color: var(--warm-star); border-color: var(--warm-star); text-transform: uppercase; }
+        .card-mini-badge.cried { color: #a0c4ff; border-color: #a0c4ff; gap: 2px; padding: 3px 6px 4px 3px; }
+        .card-mini-badge.burned { color: #ff6b6b; border-color: #ff6b6b; gap: 2px; padding: 4px 7px 4px 5px; }
+        .card-mini-badge.rating { color: var(--mint-light); border-color: var(--mint-main); font-size: 11px; }
+        .card-mini-badge.diff-easy { color: var(--mint-main); border-color: var(--mint-main); gap: 1px; padding: 3px 7px 3px 5px; }
+        .card-mini-badge.diff-med { color: var(--warm-star); border-color: var(--warm-star); gap: 1px; padding: 3px 7px 3px 5px; }
+        .card-mini-badge.diff-hard { color: #ff6b6b; border-color: #ff6b6b; gap: 1px; padding: 3px 7px 3px 5px; }
+
+        .card-content { padding: 15px 10px 15px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; z-index: 11; position: relative; flex-grow: 1; box-sizing: border-box; width: 100%; }
+        .card-title-container { height: 48px; display: flex; align-items: center; justify-content: center; width: 100%; margin-bottom: 6px; overflow: hidden; }
         .card-title-text {
             font-family: var(--font-title); font-size: 16px; font-weight: 900; color: #fff;
             margin: 0; text-shadow: 0 2px 4px rgba(0,0,0,0.8); line-height: 1.15;
             width: 100%; white-space: normal; word-wrap: break-word; text-align: center; flex-shrink: 0;
         }
 
-        .card-date-meta {
-            display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px;
-            font-family: var(--font-text); font-size: 12px; color: var(--mint-light); font-weight: 700; margin-bottom: 6px;
+        .card-bottom-info { margin-top: auto; width: 100%; }
+        .card-date-meta { font-family: var(--font-text); font-size: 12px; color: var(--mint-light); font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+        .price-badge {
+            flex: 1 1 calc(50% - 6px);
+            background: rgba(92, 242, 138, 0.05);
+            border: 1px solid rgba(92, 242, 138, 0.3);
+            color: var(--mint-light);
+            padding: 6px 4px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-family: var(--font-text);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .card-view-item:hover .price-badge, .price-badge:hover {
+            border-color: var(--mint-main);
+            background: rgba(92, 242, 138, 0.15);
+            color: #fff;
+            box-shadow: 0 0 8px rgba(92, 242, 138, 0.2);
+            transform: translateY(-1px);
         }
 
         .grid-steam-link {
@@ -359,6 +389,21 @@
             background: var(--mint-main); color: var(--bg-deep); box-shadow: 0 0 8px rgba(92, 242, 138, 0.5); transform: translateY(-1px);
         }
 
+        .card-queue-box {
+            background: rgba(34, 24, 54, 0.9); padding: 6px 8px; border-radius: 12px; border: 1px solid rgba(92, 242, 138, 0.2);
+            display: flex; flex-direction: column; align-items: center; width: 100%; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); box-sizing: border-box;
+        }
+        .card-queue-label { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 800; margin-bottom: 4px; }
+        .card-user-info-row { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+        .card-user-avatar { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--mint-main); object-fit: cover; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-family: var(--font-title); font-weight: 900; background: var(--bg-deep); color: var(--mint-main); }
+        .card-queue-name { font-size: 13px; font-weight: 700; color: var(--mint-light); white-space: nowrap; display: block; max-width: calc(100% - 28px); overflow: hidden; }
+
+        .banned-dot {
+            position: absolute; left: 10px; bottom: 10px; width: 14px; height: 14px;
+            background-color: #ff4757; border-radius: 50%; z-index: 15; box-shadow: 0 0 10px rgba(255, 71, 87, 0.8);
+            border: 2px solid var(--bg-deep);
+        }
+
         .card-copy-btn {
             position: absolute; right: 8px; bottom: 8px; z-index: 16;
             background: rgba(19, 15, 28, 0.85); border: 1px solid rgba(92, 242, 138, 0.4); color: var(--mint-main);
@@ -367,6 +412,20 @@
         }
         .card-view-item:hover .card-copy-btn { opacity: 1; transform: scale(1); }
         .card-copy-btn:hover { background: var(--mint-main); color: var(--bg-deep); box-shadow: 0 0 10px rgba(92, 242, 138, 0.5); }
+
+        .tg-link-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 3px 12px 2px 10px; border-radius: 12px; text-decoration: none; font-family: var(--font-text);
+            font-size: 13px; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            width: 85%; box-sizing: border-box;
+        }
+        .tg-link-btn:hover { background: #38bdf8; color: var(--bg-deep); box-shadow: 0 0 12px rgba(56, 189, 248, 0.5); transform: translateY(-2px); }
+
+        .tg-link-btn.review-link {
+            background: rgba(252, 232, 161, 0.1); color: var(--warm-star); border-color: rgba(252, 232, 161, 0.35);
+        }
+        .tg-link-btn.review-link:hover { background: var(--warm-star); color: var(--bg-deep); box-shadow: 0 0 12px rgba(252, 232, 161, 0.5); }
 
         .card-tg-btn {
             position: absolute; right: 8px; bottom: 8px; z-index: 16;
@@ -386,25 +445,6 @@
         }
         .tg-modal-badge.review-link:hover { background: var(--warm-star); color: var(--bg-deep); box-shadow: 0 0 10px rgba(252, 232, 161, 0.5); }
 
-        .card-price-box {
-            display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin: 4px 0 0 0; padding: 10px 0 0 0;
-            border-top: 1px dashed rgba(92, 242, 138, 0.25);
-        }
-        .card-price-box.has-donate {
-            margin: 4px 0 12px 0; padding: 10px 0;
-            border-bottom: 1px dashed rgba(92, 242, 138, 0.25);
-        }
-
-        .price-badge {
-            flex: 1 1 calc(50% - 6px); min-width: 0;
-            background: rgba(92, 242, 138, 0.05); border: 1px solid rgba(92, 242, 138, 0.3);
-            color: var(--mint-light); padding: 6px 4px; border-radius: 8px; font-size: 12px;
-            font-family: var(--font-text); font-weight: 800; letter-spacing: 0.3px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
-            transition: all 0.3s ease;
-        }
-        .card-view-item:hover .price-badge, .price-badge:hover { border-color: var(--mint-main); background: rgba(92, 242, 138, 0.15); color: #fff; box-shadow: 0 0 8px rgba(92, 242, 138, 0.2); transform: translateY(-1px); }
-
         .modal-overlay {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(circle at center, rgba(34, 24, 54, 0.9) 0%, rgba(19, 15, 28, 0.95) 100%);
@@ -416,21 +456,134 @@
         .modal-girl-img { position: absolute; height: 650px; filter: drop-shadow(0 8px 25px rgba(0,0,0,0.5)); }
         .modal-left-img { right: -185px; }
         .modal-right-img { left: -176px; }
-        @media (max-width: 1550px) { .modal-girl-col { display: none; } }
 
         .modal-content {
-            background: var(--bg-deep); width: 92%; max-width: 1000px; max-height: 88vh; overflow-y: auto; position: relative;
+            background: var(--bg-deep); width: 90%; max-width: 1000px; max-height: 85vh; overflow-y: auto; position: relative;
             box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(92, 242, 138, 0.15); border: 2px solid var(--mint-main); padding: 5px;
             border-radius: 24px; transform: scale(0.95) translateY(20px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); scroll-behavior: smooth;
         }
         .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
         .modal-inner { background: url(background1.webp); border-radius: 18px; min-height: 100%; overflow: hidden; }
 
+        /* Модальное окно «Мои Топы» */
+        #topsModal { z-index: 1200; }
+        .tops-modal-content {
+            background: var(--bg-deep); width: 92%; max-width: 720px; max-height: 85vh;
+            position: relative; border: 2px solid #ffd700; border-radius: 24px; padding: 5px;
+            box-shadow: 0 0 55px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 215, 0, 0.22);
+            transform: scale(0.95) translateY(20px); transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; flex-direction: column;
+        }
+        #topsModal.active .tops-modal-content { transform: scale(1) translateY(0); }
+        .tops-modal-inner {
+            background: linear-gradient(160deg, rgba(34, 24, 54, 0.98) 0%, rgba(19, 15, 28, 0.98) 100%);
+            border-radius: 18px; border: 1px dashed rgba(255, 215, 0, 0.3);
+            padding: 26px 24px 22px; display: flex; flex-direction: column;
+            max-height: calc(85vh - 14px); box-sizing: border-box; overflow: hidden; position: relative;
+        }
+        .tops-modal-header {
+            text-align: center; padding-bottom: 16px; margin-bottom: 16px;
+            border-bottom: 1px dashed rgba(255, 215, 0, 0.25); flex-shrink: 0;
+        }
+        .tops-modal-title {
+            font-family: var(--font-title); font-size: 28px; font-weight: 900; color: #fff; margin: 0 0 6px 0;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 215, 0, 0.45);
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+        .tops-modal-subtitle {
+            font-size: 13px; color: var(--text-muted); font-weight: 600;
+        }
+        .tops-list-container {
+            display: flex; flex-direction: column; gap: 10px;
+            overflow-y: auto; padding-right: 6px;
+        }
+        .top-item-row {
+            display: flex; align-items: center; gap: 14px; padding: 10px 14px;
+            background: rgba(19, 15, 28, 0.75); border: 1px solid rgba(92, 242, 138, 0.22);
+            border-radius: 16px; cursor: pointer; transition: all 0.25s ease;
+            position: relative; box-sizing: border-box;
+        }
+        .top-item-row:hover {
+            transform: translateX(5px); border-color: var(--mint-main);
+            background: rgba(92, 242, 138, 0.08);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(92, 242, 138, 0.2);
+        }
+        .top-item-row.rank-1 {
+            border-color: rgba(255, 215, 0, 0.65);
+            background: linear-gradient(90deg, rgba(255, 215, 0, 0.14) 0%, rgba(19, 15, 28, 0.82) 55%);
+            box-shadow: 0 4px 16px rgba(255, 215, 0, 0.14);
+        }
+        .top-item-row.rank-1:hover { border-color: #ffd700; box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3); }
+        .top-item-row.rank-2 {
+            border-color: rgba(226, 232, 240, 0.45);
+            background: linear-gradient(90deg, rgba(226, 232, 240, 0.1) 0%, rgba(19, 15, 28, 0.82) 55%);
+        }
+        .top-item-row.rank-3 {
+            border-color: rgba(245, 158, 11, 0.45);
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.1) 0%, rgba(19, 15, 28, 0.82) 55%);
+        }
+        .top-rank-num {
+            min-width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-title); font-size: 16px; font-weight: 900;
+            background: rgba(34, 24, 54, 0.9); border: 1.5px solid rgba(255, 215, 0, 0.45); color: #ffd700;
+            box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.12);
+        }
+        .top-item-row.rank-1 .top-rank-num {
+            background: linear-gradient(135deg, #ffd700 0%, #f59e0b 100%);
+            color: var(--bg-deep); border-color: #fff3b0; font-size: 18px;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.55);
+        }
+        .top-item-row.rank-2 .top-rank-num {
+            background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%);
+            color: var(--bg-deep); border-color: #ffffff;
+            box-shadow: 0 0 12px rgba(226, 232, 240, 0.4);
+        }
+        .top-item-row.rank-3 .top-rank-num {
+            background: linear-gradient(135deg, #fbbf24 0%, #b45309 100%);
+            color: #130f1c; border-color: #fde68a;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+        }
+        .top-item-poster {
+            width: 50px; height: 74px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
+            border: 1.5px solid rgba(92, 242, 138, 0.45); background: var(--bg-deep);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+        }
+        .top-item-info {
+            flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-align: left;
+        }
+        .top-item-title-line {
+            display: flex; align-items: baseline; gap: 8px; min-width: 0;
+        }
+        .top-item-title {
+            font-family: var(--font-title); font-size: 17px; font-weight: 800; color: #fff;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+        }
+        .top-item-year {
+            font-size: 13px; color: var(--mint-light); opacity: 0.75; font-weight: 700; flex-shrink: 0;
+        }
+        .top-item-genres {
+            font-size: 12px; color: var(--text-muted); font-weight: 600;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .top-item-requester {
+            font-size: 11px; color: var(--mint-light); opacity: 0.85; font-weight: 700;
+        }
+        .top-item-meta {
+            display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0;
+        }
+        .top-item-score {
+            font-family: var(--font-text); font-size: 13px; font-weight: 900;
+            padding: 4px 10px; border-radius: 10px; background: rgba(34, 24, 54, 0.9);
+            border: 1px solid var(--mint-main); color: var(--mint-light); white-space: nowrap;
+        }
+
         .close-btn {
             position: absolute; top: 15px; right: 20px; color: var(--text-main); cursor: pointer; z-index: 10; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
-            transition: all 0.3s; background: rgba(19, 15, 28, 0.65); border-radius: 50%;
+            transition: all 0.3s; background: rgba(19, 15, 28, 0.5); border-radius: 50%;
         }
-        .close-btn:hover { color: var(--cute-pink); background: rgba(19, 15, 28, 0.95); transform: rotate(90deg); }
+        .close-btn:hover { color: var(--cute-pink); background: rgba(19, 15, 28, 0.9); transform: rotate(90deg); }
 
         .modal-hero {
             width: 100%; height: 320px; background-color: rgba(34, 24, 54, 1); background-size: cover; background-position: top center;
@@ -441,7 +594,7 @@
         .modal-body { padding: 0 40px 40px 40px; position: relative; margin-top: -120px; z-index: 2; display: flex; gap: 35px; }
         .modal-poster { width: 200px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.6); border: 2px solid var(--mint-main); align-self: flex-start; background: var(--bg-deep); }
 
-        .modal-info-main { flex: 1; min-width: 0; background: rgba(34, 24, 54, 0.98); padding: 25px; border-radius: 20px; border: 1px solid rgba(92, 242, 138, 0.1); overflow: hidden; }
+        .modal-info-main { flex: 1; background: rgba(34, 24, 54, 0.98); padding: 25px; border-radius: 20px; border: 1px solid rgba(92, 242, 138, 0.1); overflow: hidden; }
 
         .modal-title-wrapper {
             display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;
@@ -472,14 +625,9 @@
             border: 1px solid rgba(92, 242, 138, 0.15);
             overflow: hidden;
         }
-        .modal-grid-box {
-            font-size: 15px; color: var(--mint-light); font-weight: 700;
-            background: rgba(34, 24, 54, 0.8); border: 1px solid rgba(92, 242, 138, 0.2);
-            padding: 8px 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-            display: inline-flex; justify-content: center; align-items: center; gap: 8px;
-            width: fit-content; margin-top: 4px;
-        }
-        .grid-item { font-size: 14px; display: flex; flex-direction: column; gap: 4px; padding: 20px 25px; }
+        .modal-grid.has-tags { grid-template-columns: repeat(3, 1fr); }
+        .modal-grid-box { font-size: 15px; color: var(--mint-light); font-weight: 700; background: rgba(34, 24, 54, 0.8); border: 1px solid rgba(92, 242, 138, 0.2); padding: 8px 16px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); display: inline-flex; justify-content: center; align-items: center; gap: 8px; width: fit-content; margin-top: 4px; }
+        .grid-item { font-size: 14px; display: flex; flex-direction: column; gap: 4px; padding: 20px 25px; box-sizing: border-box; }
         .grid-item.border-right { border-right: 1px dashed rgba(92, 242, 138, 0.3); }
         .grid-item.border-bottom { border-bottom: 1px dashed rgba(92, 242, 138, 0.3); }
         .grid-item.full-width { grid-column: 1 / -1; }
@@ -488,23 +636,44 @@
 
         .modal-overview { color: var(--text-main); font-size: 16px; line-height: 1.7; margin-bottom: 30px; }
 
-        .modal-cmd-box {
-            display: flex; align-items: center; justify-content: center; gap: 12px;
-            background: rgba(19, 15, 28, 0.6); border: 1px dashed rgba(92, 242, 138, 0.3);
-            padding: 8px 16px; border-radius: 12px; width: fit-content; max-width: 100%;
-        }
+        .modal-requester-link { cursor: pointer; transition: transform 0.3s; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .modal-requester-link:hover { transform: translateX(5px); }
+        .modal-requester-link span.name-text { font-family: var(--font-text); font-size: 16px; color: var(--mint-main); transition: color 0.3s; font-weight: 700; }
+        .modal-requester-link:hover span.name-text { color: #fff; text-shadow: 0 0 8px rgba(92, 242, 138, 0.6); }
 
         .footer-badge { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 30px; padding-bottom: 20px; background: transparent; cursor: pointer; transition: all 0.3s ease; opacity: 0.8; }
         .footer-badge:hover { opacity: 1; }
         .footer-badge img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--text-muted); transition: all 0.3s ease; }
         .footer-badge:hover img { border-color: var(--mint-main); box-shadow: 0 0 12px rgba(92, 242, 138, 0.4); }
-        .footer-badge:hover .creator-name { color: #fff; }
+        .footer-badge:hover .creator-name { color: var(--mint-light); }
         .footer-badge .creator-label { display: block; font-size: 10px; font-family: var(--font-text); color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 800; }
 
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-deep); }
         ::-webkit-scrollbar-thumb { background: var(--mint-dark); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--mint-main); }
+
+        .movie-overview-wrapper { margin-top: 8px; max-height: 48px; overflow: hidden; transition: max-height 0.3s ease; cursor: pointer; user-select: none; -webkit-user-select: none; }
+        .movie-overview-text { font-size: 15px; line-height: 1.6; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; transition: color 0.3s; }
+        tr.movie-row:has(.poster-wrapper:hover) .movie-overview-wrapper { max-height: 250px; }
+        tr.movie-row:has(.poster-wrapper:hover) .movie-overview-text { -webkit-line-clamp: 20; color: var(--text-main); }
+
+        .movie-overview-wrapper.expanded { max-height: 1500px !important; }
+        .movie-overview-wrapper.expanded .movie-overview-text { -webkit-line-clamp: unset !important; color: var(--text-main); }
+
+        .list-tabs-container { display: flex; gap: 8px; margin-top: 8px; margin-bottom: 4px; }
+        .list-tab-btn { background: rgba(19, 15, 28, 0.6); border: 1px dashed rgba(92, 242, 138, 0.3); color: var(--text-muted); padding: 2px 10px 2px 8px; border-radius: 12px; font-size: 10px; font-family: var(--font-title); font-weight: 700; text-transform: uppercase; cursor: pointer; transition: all 0.3s ease; }
+        .list-tab-btn:hover { border-color: var(--mint-main); color: var(--mint-light); }
+        .list-tab-btn.active { background: rgba(92, 242, 138, 0.15); border-color: var(--mint-main); border-style: solid; color: var(--mint-main); box-shadow: 0 0 10px rgba(92, 242, 138, 0.3); }
+
+        .movie-review-wrapper { margin-top: 4px; max-height: 50px; overflow: hidden; transition: max-height 0.3s ease; cursor: pointer; user-select: none; -webkit-user-select: none; }
+        .movie-review-text { font-size: 14px; line-height: 1.5; color: var(--mint-light); font-style: italic; border-left: 2px solid var(--mint-main); padding: 4px 10px; background: rgba(92, 242, 138, 0.05); border-radius: 0 8px 8px 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; transition: color 0.3s, background-color 0.3s; }
+
+        tr.movie-row:has(.poster-wrapper:hover) .movie-review-wrapper { max-height: 250px; }
+        tr.movie-row:has(.poster-wrapper:hover) .movie-review-text { -webkit-line-clamp: 20; color: #fff; background: rgba(92, 242, 138, 0.1); }
+
+        .movie-review-wrapper.expanded { max-height: 1500px !important; }
+        .movie-review-wrapper.expanded .movie-review-text { -webkit-line-clamp: unset !important; color: #fff; background: rgba(92, 242, 138, 0.15); }
 
         .media-grid { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 5px; }
         .media-thumb {
@@ -514,10 +683,11 @@
             background-size: cover; background-position: center; position: relative;
         }
         .media-thumb:hover { border-color: var(--mint-main); transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.5); z-index: 2; }
+
         .video-thumb::after {
             content: '▶'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
             font-size: 14px; color: var(--bg-deep); background: rgba(92, 242, 138, 0.9);
-            width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding-left: 2px; box-shadow: 0 2px 8px rgba(0,0,0,0.6); transition: all 0.3s;
+            width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding-left: 2px; box-sizing: border-box; box-shadow: 0 2px 8px rgba(0,0,0,0.6); transition: all 0.3s;
         }
         .video-thumb:hover::after { background: #fff; transform: translate(-50%, -50%) scale(1.15); box-shadow: 0 0 15px rgba(92, 242, 138, 0.8); }
 
@@ -530,12 +700,14 @@
         .lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; display: flex; justify-content: center; align-items: center; }
         .lightbox-img { max-width: 100%; max-height: 90vh; border-radius: 12px; border: 2px solid var(--mint-main); box-shadow: 0 15px 40px rgba(0,0,0,0.8); display: none; }
         .lightbox-video { width: 80vw; max-width: 1200px; aspect-ratio: 16/9; border-radius: 12px; border: 2px solid var(--mint-main); box-shadow: 0 15px 40px rgba(0,0,0,0.8); display: none; outline: none; background: #000; }
+
         .lightbox-close {
             position: absolute; top: -45px; right: 0px; color: var(--text-main); cursor: pointer;
             background: rgba(19, 15, 28, 0.8); border: 1px solid var(--mint-main); width: 36px; height: 36px; border-radius: 50%;
             display: flex; justify-content: center; align-items: center; transition: all 0.3s; z-index: 2005;
         }
         .lightbox-close:hover { color: var(--bg-deep); background: var(--mint-main); transform: rotate(90deg); box-shadow: 0 0 15px rgba(92, 242, 138, 0.5); }
+
         .lightbox-nav {
             position: absolute; top: 50%; transform: translateY(-50%); color: var(--mint-main); font-size: 30px; cursor: pointer;
             background: rgba(19, 15, 28, 0.6); border: 1px solid var(--mint-main); width: 50px; height: 50px; border-radius: 50%;
@@ -567,7 +739,8 @@
         #partsContainer::-webkit-scrollbar-track { background: rgba(19, 15, 28, 0.5); border-radius: 4px; }
         #partsContainer::-webkit-scrollbar-thumb { background: var(--mint-dark); border-radius: 4px; }
 
-        #starsCanvas { display: none !important; }
+        .modal-prices-wrapper { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; margin-top: 4px; }
+        #modalRequesterBlock, #modalTagsBlock { align-items: flex-start; }
 
         @media (min-width: 1920px) {
             .container { max-width: 1450px; }
@@ -577,38 +750,79 @@
             .header-top h1 { font-size: 54px; }
         }
 
+        #starsCanvas { display: none !important; }
+
         @media (min-width: 2560px) {
             .container { max-width: 1900px; }
             .movies-grid { grid-template-columns: repeat(9, 1fr); }
             .modal-content { max-width: 1500px; }
             .modal-poster { width: 300px; }
+
             #starsCanvas { display: block !important; }
 
             body::before {
-                content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-                background: rgba(19, 15, 28, 0); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-                z-index: -2; pointer-events: none;
+                content: '';
+                position: fixed;
+                top: 0; left: 0;
+                width: 100%; height: 100%;
+                background: rgba(19, 15, 28, 0);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                z-index: -2;
+                pointer-events: none;
             }
 
-            .col-poster { width: 200px !important; min-width: 200px !important; }
+            th:nth-child(1), td:nth-child(1) { width: 200px !important; min-width: 200px !important; }
             .poster-wrapper { width: 170px !important; height: 255px !important; }
-            .col-date, .col-price, .col-links, .col-donate { width: 220px !important; min-width: 220px !important; }
-            .movie-overview-text, .movie-review-text { font-size: 16px; line-height: 1.6; }
-            .steam-link-btn, .tg-link-btn, .play-link-btn { max-width: 145px !important; }
-            .list-don-btn { max-width: 165px !important; }
+
+            th:nth-child(3), td:nth-child(3) { width: 220px !important; min-width: 220px !important; }
+            th:nth-child(4), td:nth-child(4) { width: 220px !important; min-width: 220px !important; }
+            th:nth-child(5), td:nth-child(5) { width: 220px !important; min-width: 220px !important; }
+            th:nth-child(6), td:nth-child(6) { width: 220px !important; min-width: 220px !important; }
+
+            .movie-overview-text { font-size: 16px; line-height: 1.6; }
+            .steam-link-btn, .play-link-btn, .tg-link-btn { width: 140px !important; }
             .date-badge { white-space: nowrap !important; }
         }
 
-        @media (max-width: 1400px) {
-            .col-poster { width: 120px !important; min-width: 120px !important; padding-left: 5px !important; padding-right: 5px !important; }
-            .poster-wrapper { width: 105px !important; height: 160px !important; }
-            .col-date, .col-price { width: 115px !important; min-width: 115px !important; padding-left: 5px !important; padding-right: 5px !important; }
-            .col-links { width: 130px !important; min-width: 130px !important; padding-left: 5px !important; padding-right: 5px !important; }
-            .col-donate { width: 150px !important; min-width: 150px !important; padding-left: 5px !important; padding-right: 5px !important; }
+        @media (max-width: 1550px) {
+            .girl-col, .modal-girl-col { display: none; }
+        }
 
-            .steam-link-btn, .play-link-btn, .tg-link-btn, .list-don-btn { width: 95% !important; font-size: 11px !important; padding: 5px 4px !important; }
-            .date-badge { width: 100% !important; max-width: 115px !important; font-size: 11px !important; padding: 4px 6px !important; white-space: normal !important; text-align: center !important; line-height: 1.15 !important; }
-            .price-badge { font-size: 11px !important; padding: 4px !important; }
+        @media (max-width: 1400px) {
+            th:nth-child(1), td:nth-child(1) { width: 120px !important; min-width: 120px !important; padding-left: 5px !important; padding-right: 5px !important; }
+            .poster-wrapper { width: 105px !important; height: 160px !important; }
+
+            th:nth-child(3), td:nth-child(3) { width: 110px !important; min-width: 110px !important; padding-left: 5px !important; padding-right: 5px !important; }
+            th:nth-child(4), td:nth-child(4) { width: 120px !important; min-width: 120px !important; padding-left: 5px !important; padding-right: 5px !important; }
+            th:nth-child(5), td:nth-child(5) { width: 140px !important; min-width: 140px !important; padding-left: 5px !important; padding-right: 5px !important; }
+            th:nth-child(6), td:nth-child(6) { width: 135px !important; min-width: 135px !important; padding-left: 5px !important; padding-right: 5px !important; }
+
+            .steam-link-btn, .play-link-btn, .tg-link-btn {
+                width: 90% !important;
+                font-size: 11px !important;
+                padding: 4px !important;
+                box-sizing: border-box !important;
+            }
+
+            .date-badge {
+                width: 100% !important;
+                max-width: 125px !important;
+                font-size: 11px !important;
+                padding: 4px 6px !important;
+                box-sizing: border-box !important;
+                white-space: normal !important;
+                text-align: center !important;
+                line-height: 1.1 !important;
+            }
+
+            .badge-status {
+                font-size: 11px !important;
+                padding: 4px 10px !important;
+                width: 100% !important;
+                max-width: 125px !important;
+                box-sizing: border-box !important;
+            }
         }
 
         @media (max-width: 1150px) {
@@ -618,7 +832,7 @@
 
         @media (max-width: 1024px) {
             .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 25px 20px 20px; }
-            .back-btn, .creator-badge { position: relative; top: auto; left: auto; right: auto; order: 1; }
+            .back-btn, .header-right-actions { position: relative; top: auto; left: auto; right: auto; order: 1; }
             .header-top { width: 100%; order: 2; margin-top: 15px; }
             .header-top h1 { font-size: 38px; }
             .controls-panel { width: 100%; order: 3; margin-top: 10px; }
@@ -629,67 +843,116 @@
         }
 
         @media (max-width: 1023px) {
-            .modal-body { flex-direction: column; margin-top: -110px; padding: 20px; }
+            .modal-body { flex-direction: column; margin-top: -80px; padding: 20px; }
             .modal-poster { display: block; width: 160px; margin: 0 auto; }
+            #modalTagsColumn { padding-left: 25px !important; }
         }
 
         @media (max-width: 768px) {
-            body { padding: 14px 10px; }
-            .container { border-radius: 18px; }
-            .content-wrapper { border-radius: 14px; }
-            .movies-grid { grid-template-columns: repeat(2, 1fr); padding: 12px 10px; gap: 10px; }
+            th:nth-child(4), td:nth-child(4) { display: none; }
+            .movies-grid { grid-template-columns: repeat(2, 1fr); padding: 10px; gap: 10px; }
             .modal-poster { width: 140px; }
-            .modal-hero { height: 220px; }
-            .modal-body { margin-top: -90px; padding: 14px; gap: 16px; }
-            .modal-info-main { padding: 18px 14px; }
 
-            .header { flex-direction: column; justify-content: center; align-items: center; gap: 12px; padding: 18px 14px; }
+            .header { flex-direction: column; justify-content: center; align-items: center; gap: 15px; padding: 20px 15px; box-sizing: border-box; }
             .back-btn { width: auto; margin: 0; order: 1; justify-content: center; }
-            .creator-badge { order: 2; margin: 0; }
-            .header-top { order: 3; width: 100%; margin-top: 2px; text-align: center; }
-            .header-top h1 { font-size: 28px; margin: 0 0 8px 0; text-align: center; }
+            .header-right-actions { order: 2; margin: 0; justify-content: center; flex-wrap: wrap; }
+            .header-top { order: 3; width: 100%; margin-top: 5px; text-align: center; }
+            .header-top h1 { font-size: 28px; margin: 0 0 10px 0; text-align: center; }
             .header-top h1::before, .header-top h1::after { display: none; }
-            .controls-panel { order: 4; flex-direction: column; align-items: center; width: 100%; gap: 10px; margin-top: 0; }
-            .stats-bar { order: 5; gap: 8px; }
-            .search-box, .sort-select, .random-btn { width: 100%; max-width: 100%; margin: 0; }
+            .controls-panel { order: 4; flex-direction: column; align-items: center; width: 100%; gap: 10px; margin-top: 0; box-sizing: border-box; }
+            .stats-bar { order: 5; }
+            .search-box, .sort-select, .random-btn, .wishlist-link-btn { width: 100%; max-width: 100%; margin: 0; box-sizing: border-box; }
+
+            .tops-modal-inner { padding: 20px 14px 16px; }
+            .top-item-row { gap: 10px; padding: 8px 10px; }
+            .top-rank-num { min-width: 38px; height: 38px; font-size: 14px; }
+            .top-item-poster { width: 42px; height: 62px; }
+            .top-item-title { font-size: 15px; }
         }
 
         @media (max-width: 767px) {
             .modal-grid { grid-template-columns: 1fr !important; }
             .grid-item.border-right { border-right: none !important; }
-            .grid-item { border-bottom: 1px dashed rgba(92, 242, 138, 0.3); align-items: center !important; text-align: center; padding: 16px 14px; }
+            .grid-item { border-bottom: 1px dashed rgba(92, 242, 138, 0.3); }
+
+            #modalTagsColumn { grid-row: auto !important; grid-column: 1 / -1 !important; border-bottom: 1px dashed rgba(92, 242, 138, 0.3); padding: 20px 25px !important; }
             .grid-item.full-width { border-bottom: none; }
 
-            #modalDateReqCol > div, #modalStudiosCol > div, #modalPriceCol > div > div {
-                align-items: center !important; justify-content: center !important; width: 100% !important;
+            .grid-item { align-items: center !important; text-align: center; }
+
+            #modalRequesterBlock, #modalTagsBlock, #modalDateWatched > div, #modalPriceCol > div > div {
+                align-items: center !important;
+                justify-content: center !important;
+                width: 100% !important;
+            }
+
+            #modalTagsBlock .modal-grid-box, #modalRequesterBlock .modal-requester-link {
+                align-self: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
             }
 
             .modal-title-wrapper { flex-direction: column; align-items: center; text-align: center; }
-            .modal-title { font-size: 24px !important; white-space: normal !important; text-align: center; overflow: visible !important; text-overflow: clip !important; }
-            .modal-title-extras { justify-content: center; margin-top: 6px; }
+            .modal-title { font-size: 26px !important; white-space: normal !important; text-align: center; }
+            .modal-title-extras { justify-content: center; margin-top: 8px; }
             .modal-meta-wrapper { justify-content: center; }
 
             #modalGenres { justify-content: center !important; }
             #modalScreenshotsWrapper .grid-label, #modalTrailersWrapper .grid-label { text-align: center !important; margin-bottom: 12px !important; }
             .media-grid { justify-content: center !important; }
 
-            #modalPrice > div { display: flex !important; flex-direction: column !important; align-items: center !important; }
-            #modalPrice .price-badge { width: 100% !important; max-width: 260px !important; margin: 0 0 6px 0 !important; flex: 0 0 auto !important; }
-
-            #modalPriceCol .donate-buttons-grid { flex-direction: column !important; align-items: center !important; }
-            #modalPriceCol .list-don-btn { width: 100% !important; max-width: 260px !important; flex: 0 0 auto !important; }
-
-            .modal-cmd-box { flex-direction: column; width: 100%; padding: 10px 12px; gap: 8px; }
-            #modalUpdateCmd { white-space: normal !important; word-break: break-word !important; text-align: center; display: block; }
+            .modal-prices-wrapper { display: flex !important; flex-direction: column !important; align-items: center !important; }
+            .modal-prices-wrapper .price-badge { width: 100% !important; max-width: 250px !important; margin: 0 0 6px 0 !important; }
         }
 
         @media (max-width: 480px) {
-            .movies-grid { grid-template-columns: 1fr; padding: 10px; }
+            .movies-grid { grid-template-columns: 1fr; }
             .header-top h1 { font-size: 24px; line-height: 1.2; }
-            .modal-title { font-size: 22px !important; }
+            .modal-title { font-size: 24px !important; }
             .modal-poster { width: 120px; }
         }
+
+        .legendary-table-badge, .legendary-badge {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2), inset 0 0 9px #ffd700, 0 0 5px rgba(255, 215, 0, 0.5) !important;
+            border-color: #ffd700 !important; color: #fff !important;
+            text-shadow: 0 0 8px #ffd700 !important; font-weight: 900 !important;
+        }
+
+        .play-link-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 3px 12px 2px 10px; border-radius: 12px; text-decoration: none; font-family: var(--font-text);
+            font-size: 13px; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            width: 85%; box-sizing: border-box; margin-top: 4px;
+        }
+        .play-link-btn.tg-rec, .play-link-btn.tg-post { background: rgba(56, 189, 248, 0.1); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .play-link-btn.tg-rec:hover, .play-link-btn.tg-post:hover { background: #38bdf8; color: var(--bg-deep); box-shadow: 0 0 12px rgba(56, 189, 248, 0.5); transform: translateY(-2px); }
+
+        .play-link-btn.boosty { background: rgba(245, 130, 32, 0.1); color: #f58220; border: 1px solid rgba(245, 130, 32, 0.3); }
+        .play-link-btn.boosty:hover { background: #f58220; color: var(--bg-deep); box-shadow: 0 0 12px rgba(245, 130, 32, 0.5); transform: translateY(-2px); }
+
+        .play-link-btn.yt { background: rgba(255, 74, 74, 0.1); color: #ff4a4a; border: 1px solid rgba(255, 74, 74, 0.3); }
+        .play-link-btn.yt:hover { background: #ff4a4a; color: var(--bg-deep); box-shadow: 0 0 12px rgba(255, 74, 74, 0.5); transform: translateY(-2px); }
+
+        .play-modal-badge { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; cursor: pointer; transition: all 0.3s ease; }
+        .play-modal-badge.tg-rec, .play-modal-badge.tg-post { color: #38bdf8; border-color: rgba(56, 189, 248, 0.5); background: rgba(56, 189, 248, 0.05); }
+        .play-modal-badge.tg-rec:hover, .play-modal-badge.tg-post:hover { background: #38bdf8; color: var(--bg-deep); box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+        .play-modal-badge.boosty { color: #f58220; border-color: rgba(245, 130, 32, 0.5); background: rgba(245, 130, 32, 0.05); }
+        .play-modal-badge.boosty:hover { background: #f58220; color: var(--bg-deep); box-shadow: 0 0 10px rgba(245, 130, 32, 0.5); }
+        .play-modal-badge.yt { color: #ff4a4a; border-color: rgba(255, 74, 74, 0.5); background: rgba(255, 74, 74, 0.05); }
+        .play-modal-badge.yt:hover { background: #ff4a4a; color: var(--bg-deep); box-shadow: 0 0 10px rgba(255, 74, 74, 0.5); }
+
+        .card-actions-col { position: absolute; right: 8px; bottom: 8px; z-index: 16; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+        .card-actions-col .card-copy-btn, .card-actions-col .card-tg-btn, .card-actions-col .card-play-btn { position: relative; right: auto; bottom: auto; margin: 0; }
+
+        .card-play-btn { background: rgba(19, 15, 28, 0.85); cursor: pointer; padding: 6px; border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: all 0.3s; text-decoration: none; position: relative; }
+        .card-play-btn.yt { border: 1px solid rgba(255, 74, 74, 0.4); color: #ff4a4a; }
+        .card-play-btn.yt:hover { background: #ff4a4a; color: var(--bg-deep); box-shadow: 0 0 10px rgba(255, 74, 74, 0.5); }
+        .card-play-btn.boosty { border: 1px solid rgba(245, 130, 32, 0.4); color: #f58220; }
+        .card-play-btn.boosty:hover { background: #f58220; color: var(--bg-deep); box-shadow: 0 0 10px rgba(245, 130, 32, 0.5); }
+        .card-play-btn.tg, .card-play-btn.tg-post { border: 1px solid rgba(56, 189, 248, 0.4); color: #38bdf8; }
+        .card-play-btn.tg:hover, .card-play-btn.tg-post:hover { background: #38bdf8; color: var(--bg-deep); box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
     </style>
+
     <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 </head>
 <body>
@@ -704,34 +967,55 @@
     <div class="container">
         <div class="content-wrapper">
             <div class="header">
-                <a href="../games/" id="backLinkBtn" class="back-btn">
+                <a href="https://cherteya.github.io/lists/" id="backToListsBtn" class="back-btn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                    В Заказы
+                    В Архивы
                 </a>
 
-                <div class="creator-badge" id="streamerBadge" style="display: none;" onclick="openStreamerTwitch()">
-                    <img src="https://static-cdn.jtvnw.net/user-default-pictures-uv/41780b5a-def8-11e9-94d9-784f43822e80-profile_image-70x70.png" id="streamerAvatarImg" alt="streamer">
-                    <div class="creator-info">
-                        <span class="creator-name" id="streamerNameText">Streamer</span>
+                <div class="header-right-actions">
+                    <button class="my-tops-btn" id="myTopsBtn" onclick="openTopsModal()" title="Открыть топ игр стримера">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                        <span>Мои Топы</span>
+                        <span class="tops-count-pill" id="myTopsCount">0</span>
+                    </button>
+
+                    <div class="creator-badge" id="streamerBadge" onclick="openStreamerTwitch()">
+                        <img src="https://static-cdn.jtvnw.net/user-default-pictures-uv/41780b5a-def8-11e9-94d9-784f43822e80-profile_image-70x70.png" id="streamerAvatarImg" alt="streamer">
+                        <div class="creator-info">
+                            <span class="creator-name" id="streamerNameText">Streamer</span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="header-top">
-                    <h1>WishLIST</h1>
+                    <h1>Игровая</h1>
                 </div>
 
                 <div class="controls-panel">
-                    <input type="text" id="searchInput" class="search-box" placeholder="Поиск по вишлисту..." oninput="applyFilters()">
+                    <a href="https://cherteya.github.io/wishlist/" id="wishlistLinkBtn" class="wishlist-link-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                        WishLIST
+                    </a>
 
-                    <select id="sortSelect" class="sort-select" onchange="applyFilters()">
-                        <option value="newest">По дате добавления (Новые)</option>
-                        <option value="oldest">По дате добавления (Старые)</option>
-                        <option value="discount">🏷️ Сейчас по скидке</option>
-                        <option value="price_asc">По цене (Сначала дешевые)</option>
-                        <option value="price_desc">По цене (Сначала дорогие)</option>
+                    <input type="text" id="searchInput" class="search-box" placeholder="Поиск..." oninput="applyFilters()">
+                    <select id="userFilter" class="sort-select" onchange="applyFilters()">
+                        <option value="all">Все заказчики</option>
                     </select>
 
-                    <button class="random-btn" id="randomGameBtn" onclick="openRandomGame()" title="Открыть случайную игру из вишлиста">
+                    <select id="sortSelect" class="sort-select" onchange="applyFilters()">
+                        <option value="order">По порядку</option>
+                        <option value="top">👑 Топ стримера</option>
+                        <option value="rating_desc">⭐ По оценке (Лучшие)</option>
+                        <option value="date_asc">По дате заказов (Старые)</option>
+                        <option value="newest">По дате заказов (Новые)</option>
+                        <option value="waiting">В очереди / Играем</option>
+                        <option value="watched">Пройдено / Брошено / Проб.</option>
+                        <option value="discount">🏷️ Сейчас по скидке</option>
+                        <option value="auction">Аукцион</option>
+                        <option value="emotions">Слёзы / Сгорела</option>
+                    </select>
+
+                    <button class="random-btn" id="randomGameBtn" onclick="openRandomGame()" title="Выбрать случайную игру из очереди">
                         🎲 Случайная
                     </button>
 
@@ -747,7 +1031,7 @@
             <div id="render-area">
                 <table style="margin-top: 30px;">
                     <tbody id="table-body">
-                        <tr><td style="text-align: center; padding: 60px; font-size: 20px; color: var(--mint-main); font-family: var(--font-text); font-weight: 700; border: none;">Загрузка желаемого... ✨</td></tr>
+                        <tr><td style="text-align: center; padding: 60px; font-size: 20px; color: var(--mint-main); font-family: var(--font-text); font-weight: 700; border: none;">Раскрываем архивы... ✨</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -769,6 +1053,26 @@
     </div>
 </div>
 
+<!-- Модальное окно «Мои Топы» -->
+<div class="modal-overlay" id="topsModal" onclick="closeTopsModal(event)">
+    <div class="tops-modal-content" onclick="event.stopPropagation()">
+        <div class="tops-modal-inner">
+            <div class="close-btn" onclick="closeTopsModal(true)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </div>
+            <div class="tops-modal-header">
+                <h2 class="tops-modal-title">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffd700" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 8px rgba(255,215,0,0.65));"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+                    Мои Топы
+                </h2>
+                <div class="tops-modal-subtitle" id="topsModalSubtitle">Любимые игры стримера</div>
+            </div>
+            <div class="tops-list-container" id="topsListContainer"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно игры -->
 <div class="modal-overlay" id="movieModal" onclick="closeModal(event)">
     <div class="main-wrapper" style="pointer-events: none; height: 100%;">
         <div class="modal-girl-col">
@@ -803,14 +1107,38 @@
                             <div class="modal-review-text" style="font-size: 15px; line-height: 1.6; color: #fff; font-style: italic; border-left: 3px solid var(--warm-star); padding: 12px 16px; background: rgba(252, 232, 161, 0.05); border-radius: 0 12px 12px 0;"></div>
                         </div>
 
-                        <div style="font-size: 11px; color: var(--mint-main); text-transform: uppercase; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px;">📖 Описание</div>
-                        <div class="modal-overview" id="modalOverview"></div>
+                        <div style="font-size: 11px; color: var(--mint-main); text-transform: uppercase; font-weight: 800; letter-spacing: 1px; margin-bottom: 8px;" id="modalOverviewLabel">📖 Описание</div>
+                        <div class="modal-overview" id="modalOverview" style="margin-bottom: 30px;"></div>
 
                         <div class="modal-grid" id="modalMainGrid" style="gap: 0; padding: 0;">
 
+                            <div class="grid-item border-bottom border-right" id="modalRequesterCol">
+                                <div class="grid-label">Заказал</div>
+                                <div class="grid-value" id="modalRequesterBlock" style="display: flex; flex-direction: column; gap: 4px; width: 100%;"></div>
+                            </div>
+
+                            <div class="grid-item border-bottom" id="modalStatusCol">
+                                <div class="grid-label">Статус</div>
+                                <div id="modalStatusLabel"></div>
+                            </div>
+
+                            <div class="grid-item border-bottom" id="modalTagsColumn" style="grid-row: span 2; display: none; padding-left: 25px;">
+                                <div class="grid-label">Отметки</div>
+                                <div id="modalTagsBlock" style="display: flex; flex-direction: column; gap: 8px; width: 100%;"></div>
+                            </div>
+
+                            <div class="grid-item border-bottom border-right" id="modalDateReqCol">
+                                <div class="grid-label">День заказа</div>
+                                <div id="modalDateReq"></div>
+                            </div>
+
+                            <div class="grid-item border-bottom" id="modalDateWatchedCol">
+                                <div class="grid-label" id="modalWatchedLabel">День прохождения</div>
+                                <div id="modalDateWatched"></div>
+                            </div>
+
                             <div class="grid-item full-width border-bottom" id="modalPriceCol">
                                 <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; width: 100%;">
-
                                     <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
                                         <div class="grid-label" style="margin-bottom: 6px; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;">
                                             <span>Цены <span style="text-transform: none; opacity: 0.6; font-size: 10px; font-weight: 600;">(обновлено <span id="modalDatePrice"></span>)</span></span>
@@ -823,10 +1151,10 @@
                                         </div>
                                     </div>
 
-                                    <div class="modal-cmd-box">
+                                    <div style="display: flex; align-items: center; justify-content: center; gap: 12px; background: rgba(19, 15, 28, 0.6); border: 1px dashed rgba(92, 242, 138, 0.3); padding: 8px 16px; border-radius: 12px; width: fit-content; max-width: 100%;">
                                         <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
                                             <span style="font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">
-                                                Команда обновления <span style="color: var(--warm-star); opacity: 0.9;">(писать в ЧАТ | Только для модераторов)</span>
+                                                Команда обновления цен <span style="color: var(--warm-star); opacity: 0.9;">(писать в ЧАТ | Только для модераторов)</span>
                                             </span>
                                             <code id="modalUpdateCmd" style="font-family: monospace; font-size: 13px; color: var(--mint-main); font-weight: bold;"></code>
                                         </div>
@@ -834,8 +1162,6 @@
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12.9V17.1C16 20.6 14.6 22 11.1 22H6.9C3.4 22 2 20.6 2 17.1V12.9C2 9.4 3.4 8 6.9 8H11.1C14.6 8 16 9.4 16 12.9Z"/><path d="M22 6.9V11.1C22 14.6 20.6 16 17.1 16H16V12.9C16 9.4 14.6 8 11.1 8H8V6.9C8 3.4 9.4 2 12.9 2H17.1C20.6 2 22 3.4 22 6.9Z"/></svg>
                                         </button>
                                     </div>
-
-                                    <div class="donate-buttons-grid" id="modalDonateButtons" style="display: none; margin-top: 8px; max-width: 520px;"></div>
                                 </div>
                             </div>
 
@@ -850,12 +1176,7 @@
                                 </div>
                             </div>
 
-                            <div class="grid-item border-right" id="modalDateReqCol">
-                                <div class="grid-label">Добавлено в вишлист</div>
-                                <div id="modalDateReq"></div>
-                            </div>
-
-                            <div class="grid-item" id="modalStudiosCol">
+                            <div class="grid-item full-width" style="border-bottom: none;">
                                 <div class="grid-label">Разработчик / Издатель</div>
                                 <div class="grid-value" id="modalStudios" style="color: var(--text-muted); font-weight: normal; margin-top: 4px;">Архив скрыт</div>
                             </div>
@@ -899,43 +1220,13 @@
 <div class="site-toast" id="siteToast"></div>
 
 <script>
-    // Шаблоны 3 кнопок доната: если у стримера другая система — меняй здесь иконку и подпись по умолчанию.
-    // Сами ссылки (donate1Url, donate2Url, donate3Url) и названия (donate1Name...) подтягиваются из _metadata_ Wishlist.json (Док-Панель / config.txt).
-    const DONATE_SLOTS = [
-        {
-            slot: 1,
-            urlKey: 'donate1Url',
-            nameKey: 'donate1Name',
-            defaultLabel: 'DONATIONALERTS',
-            iconGrid: `<svg width="20" height="20" viewBox="0 0 69 80" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M34.8586103,46.5882227 L29.4383109,46.5882227 C29.1227896,46.5896404 28.8214241,46.4709816 28.6091788,46.2617625 C28.3969336,46.0525435 28.2937566,45.7724279 28.325313,45.4910942 L28.8039021,40.6038855 C28.8504221,40.0844231 29.3353656,39.684617 29.9168999,39.6862871 L35.3371993,39.6862871 C35.6527206,39.6848694 35.9540862,39.8035282 36.1663314,40.0127473 C36.3785767,40.2219663 36.4817536,40.5020819 36.4501972,40.7834156 L35.9716081,45.6706244 C35.9250881,46.1900867 35.4401446,46.5898928 34.8586103,46.5882227 Z M35.7273704,37.0196078 L30.2062624,37.0196078 C29.5964177,37.0196078 29.1020408,36.5436108 29.1020408,35.9564386 L30.6037822,19.445421 C30.6711655,18.9085577 31.1463683,18.5059261 31.7080038,18.5098321 L37.2291117,18.5098321 C37.8389565,18.5098321 38.3333333,18.9858292 38.3333333,19.5730013 L36.7874231,36.0946506 C36.71732,36.6114677 36.2684318,37.0031485 35.7273704,37.0196078 Z M68.1907868,17.7655375 C68.7783609,18.4477209 69.0654113,19.3359027 68.9874243,20.2304671 L66.8294442,44.7595227 C66.7602449,45.5618649 66.4022166,46.3125114 65.8210422,46.8737509 L48.1740082,63.9078173 C47.5440361,64.5136721 46.7011436,64.8515656 45.8244317,64.849701 L27.0379034,64.849701 L10.5001116,80 L11.780782,64.8396809 L3.37070981,64.8396809 C2.42614186,64.8404154 1.52467299,64.4469919 0.886144518,63.7553546 C0.247616048,63.0637173 -0.0692823639,62.1374374 0.0127313353,61.2024067 L5.14549723,3.00601995 C5.32162283,1.29571214 6.77326374,-0.00377492304 8.50347571,8.23911697e-06 L51.3303063,8.23911697e-06 C52.3155567,-0.000274507348 53.2515294,0.428127083 53.8916472,1.17235281 L68.1907868,17.7655375 Z M55.1118136,40.0801644 L56.4832402,24.9398854 C56.5364472,24.0422509 56.2238954,23.1611024 55.6160145,22.4949959 L47.548799,13.2364798 C46.9095165,12.5050105 45.982605,12.084699 45.0076261,12.0841753 L19.5958971,12.0841753 C17.8656851,12.0803922 16.4140442,13.3798792 16.2379186,15.090187 L13.2127128,49.1583198 C13.1430685,50.0904539 13.4642119,51.0097453 14.1001037,51.6985265 C14.7359954,52.3873077 15.6300918,52.7843324 16.5706913,52.795594 L41.5588914,52.795594 C42.4258216,52.7976549 43.2601656,52.4674704 43.8882999,51.8737504 L54.1034116,42.2044127 C54.6867718,41.6406314 55.0449815,40.8860452 55.1118136,40.0801644 Z" /></svg>`,
-            iconSmall: `<svg width="14" height="14" viewBox="0 0 69 80" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M34.8586103,46.5882227 L29.4383109,46.5882227 C29.1227896,46.5896404 28.8214241,46.4709816 28.6091788,46.2617625 C28.3969336,46.0525435 28.2937566,45.7724279 28.325313,45.4910942 L28.8039021,40.6038855 C28.8504221,40.0844231 29.3353656,39.684617 29.9168999,39.6862871 L35.3371993,39.6862871 C35.6527206,39.6848694 35.9540862,39.8035282 36.1663314,40.0127473 C36.3785767,40.2219663 36.4817536,40.5020819 36.4501972,40.7834156 L35.9716081,45.6706244 C35.9250881,46.1900867 35.4401446,46.5898928 34.8586103,46.5882227 Z M35.7273704,37.0196078 L30.2062624,37.0196078 C29.5964177,37.0196078 29.1020408,36.5436108 29.1020408,35.9564386 L30.6037822,19.445421 C30.6711655,18.9085577 31.1463683,18.5059261 31.7080038,18.5098321 L37.2291117,18.5098321 C37.8389565,18.5098321 38.3333333,18.9858292 38.3333333,19.5730013 L36.7874231,36.0946506 C36.71732,36.6114677 36.2684318,37.0031485 35.7273704,37.0196078 Z M68.1907868,17.7655375 C68.7783609,18.4477209 69.0654113,19.3359027 68.9874243,20.2304671 L66.8294442,44.7595227 C66.7602449,45.5618649 66.4022166,46.3125114 65.8210422,46.8737509 L48.1740082,63.9078173 C47.5440361,64.5136721 46.7011436,64.8515656 45.8244317,64.849701 L27.0379034,64.849701 L10.5001116,80 L11.780782,64.8396809 L3.37070981,64.8396809 C2.42614186,64.8404154 1.52467299,64.4469919 0.886144518,63.7553546 C0.247616048,63.0637173 -0.0692823639,62.1374374 0.0127313353,61.2024067 L5.14549723,3.00601995 C5.32162283,1.29571214 6.77326374,-0.00377492304 8.50347571,8.23911697e-06 L51.3303063,8.23911697e-06 C52.3155567,-0.000274507348 53.2515294,0.428127083 53.8916472,1.17235281 L68.1907868,17.7655375 Z M55.1118136,40.0801644 L56.4832402,24.9398854 C56.5364472,24.0422509 56.2238954,23.1611024 55.6160145,22.4949959 L47.548799,13.2364798 C46.9095165,12.5050105 45.982605,12.084699 45.0076261,12.0841753 L19.5958971,12.0841753 C17.8656851,12.0803922 16.4140442,13.3798792 16.2379186,15.090187 L13.2127128,49.1583198 C13.1430685,50.0904539 13.4642119,51.0097453 14.1001037,51.6985265 C14.7359954,52.3873077 15.6300918,52.7843324 16.5706913,52.795594 L41.5588914,52.795594 C42.4258216,52.7976549 43.2601656,52.4674704 43.8882999,51.8737504 L54.1034116,42.2044127 C54.6867718,41.6406314 55.0449815,40.8860452 55.1118136,40.0801644 Z" /></svg>`
-        },
-        {
-            slot: 2,
-            urlKey: 'donate2Url',
-            nameKey: 'donate2Name',
-            defaultLabel: 'DONATEPAY',
-            iconGrid: `<svg width="24" height="12" viewBox="0 0 103 51" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M74.3415 17.993C74.3415 16.1862 75.7887 14.7216 77.5738 14.7216C79.3589 14.7216 80.806 16.1862 80.806 17.993C80.806 19.7998 79.3589 21.2645 77.5738 21.2645C75.7887 21.2645 74.3415 19.7998 74.3415 17.993Z"/><path d="M67.3384 25.0812C67.3384 23.2744 68.7855 21.8097 70.5706 21.8097C72.3557 21.8097 73.8028 23.2744 73.8028 25.0812C73.8028 26.888 72.3557 28.3526 70.5706 28.3526C68.7855 28.3526 67.3384 26.888 67.3384 25.0812Z"/><path d="M84.577 21.8097C82.7919 21.8097 81.3447 23.2744 81.3447 25.0812C81.3447 26.888 82.7919 28.3526 84.577 28.3526C86.3621 28.3526 87.8092 26.888 87.8092 25.0812C87.8092 23.2744 86.3621 21.8097 84.577 21.8097Z"/><path d="M74.3415 32.1693C74.3415 30.3626 75.7887 28.8979 77.5738 28.8979C79.3589 28.8979 80.806 30.3626 80.806 32.1693C80.806 33.9761 79.3589 35.4408 77.5738 35.4408C75.7887 35.4408 74.3415 33.9761 74.3415 32.1693Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M55.4269 37.5751L55.4358 37.5872L55.4443 37.5997C60.4774 44.9501 66.8695 50.7076 77.3044 50.7076C91.1167 50.7076 102.354 39.3337 102.354 25.3538C102.354 11.3928 91.0981 0 77.3044 0C69.6291 0 63.6861 3.3237 59.3025 7.92784C55.0182 12.4313 52.0051 18.0277 49.039 23.5503L48.742 24.1031L48.7417 24.1036C45.7056 29.7455 42.6403 35.2509 39.0083 39.0912C37.1937 41.0137 35.2782 42.586 33.0082 43.6716C30.7321 44.7602 28.1549 45.3331 25.0499 45.3331C14.1047 45.3331 5.3101 36.4318 5.3101 25.3538C5.3101 14.3325 14.1607 5.37454 25.0499 5.37454C33.8857 5.37454 39.1379 10.4392 43.5342 17.2044C44.4593 15.5516 45.4469 13.8724 46.497 12.1729C41.5191 5.27928 35.1538 0 25.0499 0C11.2376 0 0 11.3739 0 25.3538C0 39.3148 11.2562 50.7076 25.0499 50.7076C32.6535 50.7076 38.5951 47.3844 42.9327 42.7796C45.8596 39.6748 48.1842 36.0343 50.3199 32.2457L51.3092 30.4908L52.2156 32.2909C52.9035 33.6568 54.2397 35.94 55.4269 37.5751ZM57.711 31.4522L57.7204 31.468C62.3451 39.2007 67.7572 45.3331 77.3044 45.3331C88.1936 45.3331 97.0442 36.3751 97.0442 25.3538C97.0442 14.2758 88.2496 5.37454 77.3044 5.37454C70.9286 5.37454 66.8235 7.71613 63.114 11.613C60.0915 14.7852 57.2931 19.7877 54.8227 24.278L54.6314 24.6257L54.7064 25.0164C54.8703 25.8711 55.4345 27.1135 55.9954 28.237C56.5794 29.4068 57.2445 30.6093 57.7021 31.4362L57.711 31.4522Z"/></svg>`,
-            iconSmall: `<svg width="22" height="11" viewBox="0 0 103 51" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M74.3415 17.993C74.3415 16.1862 75.7887 14.7216 77.5738 14.7216C79.3589 14.7216 80.806 16.1862 80.806 17.993C80.806 19.7998 79.3589 21.2645 77.5738 21.2645C75.7887 21.2645 74.3415 19.7998 74.3415 17.993Z"/><path d="M67.3384 25.0812C67.3384 23.2744 68.7855 21.8097 70.5706 21.8097C72.3557 21.8097 73.8028 23.2744 73.8028 25.0812C73.8028 26.888 72.3557 28.3526 70.5706 28.3526C68.7855 28.3526 67.3384 26.888 67.3384 25.0812Z"/><path d="M84.577 21.8097C82.7919 21.8097 81.3447 23.2744 81.3447 25.0812C81.3447 26.888 82.7919 28.3526 84.577 28.3526C86.3621 28.3526 87.8092 26.888 87.8092 25.0812C87.8092 23.2744 86.3621 21.8097 84.577 21.8097Z"/><path d="M74.3415 32.1693C74.3415 30.3626 75.7887 28.8979 77.5738 28.8979C79.3589 28.8979 80.806 30.3626 80.806 32.1693C80.806 33.9761 79.3589 35.4408 77.5738 35.4408C75.7887 35.4408 74.3415 33.9761 74.3415 32.1693Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M55.4269 37.5751L55.4358 37.5872L55.4443 37.5997C60.4774 44.9501 66.8695 50.7076 77.3044 50.7076C91.1167 50.7076 102.354 39.3337 102.354 25.3538C102.354 11.3928 91.0981 0 77.3044 0C69.6291 0 63.6861 3.3237 59.3025 7.92784C55.0182 12.4313 52.0051 18.0277 49.039 23.5503L48.742 24.1031L48.7417 24.1036C45.7056 29.7455 42.6403 35.2509 39.0083 39.0912C37.1937 41.0137 35.2782 42.586 33.0082 43.6716C30.7321 44.7602 28.1549 45.3331 25.0499 45.3331C14.1047 45.3331 5.3101 36.4318 5.3101 25.3538C5.3101 14.3325 14.1607 5.37454 25.0499 5.37454C33.8857 5.37454 39.1379 10.4392 43.5342 17.2044C44.4593 15.5516 45.4469 13.8724 46.497 12.1729C41.5191 5.27928 35.1538 0 25.0499 0C11.2376 0 0 11.3739 0 25.3538C0 39.3148 11.2562 50.7076 25.0499 50.7076C32.6535 50.7076 38.5951 47.3844 42.9327 42.7796C45.8596 39.6748 48.1842 36.0343 50.3199 32.2457L51.3092 30.4908L52.2156 32.2909C52.9035 33.6568 54.2397 35.94 55.4269 37.5751ZM57.711 31.4522L57.7204 31.468C62.3451 39.2007 67.7572 45.3331 77.3044 45.3331C88.1936 45.3331 97.0442 36.3751 97.0442 25.3538C97.0442 14.2758 88.2496 5.37454 77.3044 5.37454C70.9286 5.37454 66.8235 7.71613 63.114 11.613C60.0915 14.7852 57.2931 19.7877 54.8227 24.278L54.6314 24.6257L54.7064 25.0164C54.8703 25.8711 55.4345 27.1135 55.9954 28.237C56.5794 29.4068 57.2445 30.6093 57.7021 31.4362L57.711 31.4522Z"/></svg>`
-        },
-        {
-            slot: 3,
-            urlKey: 'donate3Url',
-            nameKey: 'donate3Name',
-            defaultLabel: 'MONOBANK',
-            iconGrid: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7A7.982 7.982 0 0 1 21 15c0 4.42-4.03 8-9 8s-9-3.58-9-8c0-2.34.89-4.5 2-6.14 0 0-1.82-6.42-.42-7 1.39-.58 4.64.26 6.42 2.26.65-.17 1.33-.26 2-.26z"></path></svg>`,
-            iconSmall: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7A7.982 7.982 0 0 1 21 15c0 4.42-4.03 8-9 8s-9-3.58-9-8c0-2.34.89-4.5 2-6.14 0 0-1.82-6.42-.42-7 1.39-.58 4.64.26 6.42 2.26.65-.17 1.33-.26 2-.26z"></path></svg>`
-        }
-    ];
-
     let rawMoviesData = [];
     let currentViewData = [];
     let currentModalMovie = null;
     let currentStreamerNick = '';
     let showRandomBtn = true;
-    let activeDonateLinks = [];
-    let viewMode = localStorage.getItem('siteViewModeWishlist') || 'list';
-    let lastIsGridOnly = window.innerWidth <= 1150;
+    let randomExcludeStreamer = false;
+    let viewMode = localStorage.getItem('siteViewModeGames') || 'list';
     let modalMediaItems = [];
     let currentLightboxIndex = 0;
     let hlsInstance = null;
@@ -947,7 +1238,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
     }
 
     function openStreamerTwitch() {
@@ -955,30 +1246,30 @@
         window.open('https://twitch.tv/' + encodeURIComponent(currentStreamerNick), '_blank');
     }
 
-    function normE(str) { return (str || '').toLowerCase().replace(/ё/g, 'е'); }
-    function isValidSteamId(id) { return id && /^\d+$/.test(String(id)); }
+    function normE(str) {
+        return (str || '').toLowerCase().replace(/ё/g, 'е');
+    }
+
+    function isValidSteamId(id) {
+        return id && /^\d+$/.test(String(id));
+    }
+
     function hasVisibleReview(movie) {
         if (!movie || !movie.reviewText || movie.reviewText.trim() === '') return false;
         if (movie.showReviewText === false) return false;
         return true;
     }
+
+    function getTopRank(movie) {
+        if (!movie || !movie.isTop) return 0;
+        const r = parseInt(movie.topRank, 10);
+        return (!isNaN(r) && r > 0) ? r : 0;
+    }
+
     function getDiscount(movie) {
         if (!movie || movie.discountPercent == null) return 0;
         const d = parseInt(movie.discountPercent, 10);
         return (!isNaN(d) && d > 0) ? d : 0;
-    }
-
-    function buildDonateButtons(mode) {
-        if (!activeDonateLinks || activeDonateLinks.length === 0) return '';
-        if (mode === 'grid') {
-            return activeDonateLinks.map(item =>
-                `<a href="${escapeHTML(item.url)}" target="_blank" class="don-btn don-slot-${item.slot}" onclick="event.stopPropagation();" title="Поддержать (${escapeHTML(item.label)})">${item.iconGrid}</a>`
-            ).join('');
-        }
-        const modalStyle = mode === 'modal' ? ' style="height: 42px; border-radius: 10px; font-size: 12px;"' : '';
-        return activeDonateLinks.map(item =>
-            `<a href="${escapeHTML(item.url)}" target="_blank" class="list-don-btn don-slot-${item.slot}"${modalStyle} onclick="event.stopPropagation();" title="Поддержать (${escapeHTML(item.label)})">${item.iconSmall} ${escapeHTML(item.label)}</a>`
-        ).join('');
     }
 
     window.switchListTab = function(event, btn, tabName) {
@@ -1000,6 +1291,7 @@
         if (movie[baseKey]) parts.push({ part: 1, url: movie[baseKey] });
         let i = 2;
         while (movie[baseKey + i]) { parts.push({ part: i, url: movie[baseKey + i] }); i++; }
+
         if (parts.length === 0) return '';
 
         const safeTitle = escapeHTML(movie.title || 'Игра').replace(/'/g, "\\'").replace(/"/g, '&quot;');
@@ -1023,12 +1315,23 @@
     window.openPartsModal = function(event, platform, title, partsJson, cssClass) {
         event.stopPropagation();
         const parts = JSON.parse(decodeURIComponent(partsJson));
+
         let color = 'var(--mint-main)';
         let beautifulPlatformName = 'ЗАПИСИ ПРОХОЖДЕНИЯ';
-        if (cssClass === 'yt') { color = '#ff4a4a'; beautifulPlatformName = 'ЗАПИСИ НА YOUTUBE'; }
-        else if (cssClass === 'boosty') { color = '#f58220'; beautifulPlatformName = 'ЗАПИСИ НА BOOSTY'; }
-        else if (cssClass === 'tg-post') { color = '#38bdf8'; beautifulPlatformName = 'ПОСТЫ В TELEGRAM'; }
-        else if (cssClass === 'tg' || cssClass === 'tg-rec') { color = '#38bdf8'; beautifulPlatformName = 'ЗАПИСИ В TELEGRAM'; }
+
+        if (cssClass === 'yt') {
+            color = '#ff4a4a';
+            beautifulPlatformName = 'ЗАПИСИ НА YOUTUBE';
+        } else if (cssClass === 'boosty') {
+            color = '#f58220';
+            beautifulPlatformName = 'ЗАПИСИ НА BOOSTY';
+        } else if (cssClass === 'tg-post') {
+            color = '#38bdf8';
+            beautifulPlatformName = 'ПОСТЫ В TELEGRAM';
+        } else if (cssClass === 'tg' || cssClass === 'tg-rec') {
+            color = '#38bdf8';
+            beautifulPlatformName = 'ЗАПИСИ В TELEGRAM';
+        }
 
         document.getElementById('partsModalTitle').textContent = title;
         document.getElementById('partsModalPlatform').textContent = beautifulPlatformName;
@@ -1040,6 +1343,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5l7 7-7 7"></path></svg>
             </a>
         `).join('');
+
         document.getElementById('partsModalOverlay').classList.add('active');
     };
 
@@ -1061,7 +1365,8 @@
         if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
 
         if (item.type === 'image') {
-            imgEl.src = item.src; imgEl.style.display = 'block';
+            imgEl.src = item.src;
+            imgEl.style.display = 'block';
         } else if (item.type === 'video') {
             videoEl.style.display = 'block';
             if (item.src.includes('.m3u8')) {
@@ -1071,10 +1376,12 @@
                     hlsInstance.attachMedia(videoEl);
                     hlsInstance.on(Hls.Events.MANIFEST_PARSED, function() { videoEl.play().catch(() => {}); });
                 } else if (videoEl.canPlayType('application/vnd.apple.mpegurl')) {
-                    videoEl.src = item.src; videoEl.play().catch(() => {});
+                    videoEl.src = item.src;
+                    videoEl.play().catch(() => {});
                 }
             } else {
-                videoEl.src = item.src; videoEl.play().catch(() => {});
+                videoEl.src = item.src;
+                videoEl.play().catch(() => {});
             }
         }
         lightbox.classList.add('active');
@@ -1097,14 +1404,118 @@
         openLightbox(newIndex);
     };
 
+    // --- Модальное окно «Мои Топы» ---
+    function getSortedTopGames() {
+        return rawMoviesData
+            .map((movie, rawIndex) => ({ movie, rawIndex }))
+            .filter(item => item.movie.isTop === true)
+            .sort((a, b) => {
+                const ra = getTopRank(a.movie) || 999999;
+                const rb = getTopRank(b.movie) || 999999;
+                if (ra !== rb) return ra - rb;
+                return b.movie.parsedDate - a.movie.parsedDate;
+            });
+    }
+
+    function updateTopsButton() {
+        const btn = document.getElementById('myTopsBtn');
+        const countEl = document.getElementById('myTopsCount');
+        if (!btn) return;
+        const tops = getSortedTopGames();
+        if (tops.length > 0) {
+            if (countEl) countEl.textContent = tops.length;
+            btn.style.display = 'inline-flex';
+        } else {
+            btn.style.display = 'none';
+        }
+    }
+
+    window.openTopsModal = function() {
+        const tops = getSortedTopGames();
+        if (tops.length === 0) return;
+
+        const container = document.getElementById('topsListContainer');
+        const subtitle = document.getElementById('topsModalSubtitle');
+        if (subtitle) {
+            const ownerLabel = currentStreamerNick ? currentStreamerNick : 'стримера';
+            subtitle.textContent = `Любимые игры ${ownerLabel} • Всего в топе: ${tops.length}`;
+        }
+
+        container.innerHTML = tops.map((entry, idx) => {
+            const m = entry.movie;
+            const rank = getTopRank(m);
+            const displayRank = rank > 0 ? `#${rank}` : `#${idx + 1}`;
+            const rankClass = (rank === 1 || (rank === 0 && idx === 0)) ? 'rank-1'
+                : (rank === 2 || (rank === 0 && idx === 1)) ? 'rank-2'
+                : (rank === 3 || (rank === 0 && idx === 2)) ? 'rank-3' : '';
+
+            const posterUrl = getSafePoster(m.altPoster || m.poster);
+            const cleanTitle = escapeHTML(m.title || 'Безымянный');
+            const cleanGenres = escapeHTML(m.genres || '');
+            const cleanNick = escapeHTML((m.requestedBy || '').replace('@', '').trim());
+
+            let scoreMarkup = '';
+            if (m.ourRating && m.ourRating !== 'Без оценки') {
+                const parsed = parseFloat(String(m.ourRating).replace(',', '.'));
+                if (parsed === 1000) {
+                    scoreMarkup = `<span class="top-item-score legendary-badge">🏆 1000</span>`;
+                } else if (!isNaN(parsed)) {
+                    const rColor = getRatingColor(parsed);
+                    scoreMarkup = `<span class="top-item-score" style="color:${rColor}; border-color:${rColor};">⭐ ${escapeHTML(m.ourRating)}</span>`;
+                }
+            } else if (m.status) {
+                scoreMarkup = `<span class="top-item-score" style="font-size: 11px; opacity: 0.85;">${escapeHTML(m.status)}</span>`;
+            }
+
+            return `
+                <div class="top-item-row ${rankClass}" onclick="openMovieFromTops(${entry.rawIndex})">
+                    <div class="top-rank-num">${displayRank}</div>
+                    <img src="${posterUrl}" loading="lazy" class="top-item-poster" onerror="handlePosterError(this)" alt="">
+                    <div class="top-item-info">
+                        <div class="top-item-title-line">
+                            <span class="top-item-title">${cleanTitle}</span>
+                            <span class="top-item-year">${escapeHTML(m.year || '')}</span>
+                        </div>
+                        ${cleanGenres ? `<div class="top-item-genres">${cleanGenres}</div>` : ''}
+                        ${cleanNick ? `<div class="top-item-requester">от @${cleanNick}</div>` : ''}
+                    </div>
+                    <div class="top-item-meta">
+                        ${scoreMarkup}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        document.getElementById('topsModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    };
+
+    window.closeTopsModal = function(arg) {
+        if (arg === true || (arg && arg.target && arg.target.id === 'topsModal')) {
+            document.getElementById('topsModal').classList.remove('active');
+            if (!document.getElementById('movieModal').classList.contains('active')) {
+                document.body.style.overflow = '';
+            }
+        }
+    };
+
+    window.openMovieFromTops = function(rawIndex) {
+        const movie = rawMoviesData[rawIndex];
+        if (!movie) return;
+        document.getElementById('topsModal').classList.remove('active');
+        openModalByMovieObj(movie);
+    };
+
     document.addEventListener('keydown', (e) => {
         const partsOpen = document.getElementById('partsModalOverlay').classList.contains('active');
         const lightboxOpen = document.getElementById('lightboxModal').classList.contains('active');
+        const topsOpen = document.getElementById('topsModal').classList.contains('active');
         const modalOpen = document.getElementById('movieModal').classList.contains('active');
 
         if (e.key === 'Escape') {
             if (partsOpen) closePartsModal();
             else if (lightboxOpen) closeLightbox();
+            else if (topsOpen) closeTopsModal(true);
             else if (modalOpen) closeModal(true);
         } else if (lightboxOpen) {
             if (e.key === 'ArrowLeft') changeLightboxMedia(-1);
@@ -1112,7 +1523,7 @@
         }
     });
 
-    const fallbackPosterUrl = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='750' viewBox='0 0 500 750'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23221836'/%3E%3Cstop offset='100%25' stop-color='%23130f1c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='500' height='750' fill='url(%23bg)'/%3E%3Cg transform='translate(0, -30)'%3E%3Cpath d='M150 400 c0-50 40-90 90-90 h20 c50 0 90 40 90 90 v20 c0 30 15 50 30 70 l10 15 c15 20 0 45-20 45 h-30 c-20 0-30-10-35-30 l-5-20 h-100 l-5 20 c-5 20-15 30-35 30 h-30 c-20 0-35-25-20-45 l10-15 c15-20 30-40 30-70 v-20 z' fill='%2338255c' stroke='%235cf28a' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M180 390 h20 v-20 h20 v20 h20 v20 h-20 v20 h-20 v-20 h-20 z' fill='%23221836'/%3E%3Ccircle cx='210' cy='400' r='3' fill='%235cf28a'/%3E%3Ccircle cx='330' cy='380' r='14' fill='%235cf28a'/%3E%3Ccircle cx='360' cy='410' r='14' fill='%23fce8a1'/%3E%3Crect x='235' y='395' width='30' height='10' rx='5' fill='%23221836'/%3E%3C/g%3E%3C/svg%3E";
+    const fallbackPosterUrl = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='750' viewBox='0 0 500 750'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23221836'/%3E%3Cstop offset='100%25' stop-color='%23130f1c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='500' height='750' fill='url(%23bg)'/%3E%3Cg transform='translate(0, -30)'%3E%3Cpath d='M150 400 c0-50 40-90 90-90 h20 c50 0 90 40 90 90 v20 c0 30 15 50 30 70 l10 15 c15 20 0 45-20 45 h-30 c-20 0-30-10-35-30 l-5-20 h-100 l-5 20 c-5 20-15 30-35 30 h-30 c-20 0-35-25-20-45 l10-15 c15-20 30-40 30-70 v-20 z' fill='%2338255c' stroke='%235cf28a' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M180 390 h20 v-20 h20 v20 h20 v20 h-20 v20 h-20 v-20 h-20 z' fill='%23221836'/%3E%3Ccircle cx='210' cy='400' r='3' fill='%235cf28a'/%3E%3Ccircle cx='330' cy='380' r='14' fill='%23ff8fa3'/%3E%3Ccircle cx='360' cy='410' r='14' fill='%23fce8a1'/%3E%3Crect x='235' y='395' width='30' height='10' rx='5' fill='%23221836'/%3E%3C/g%3E%3C/svg%3E";
     const fallbackBackdropUrl = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='320' viewBox='0 0 1000 320'%3E%3Cdefs%3E%3ClinearGradient id='bgH' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23221836'/%3E%3Cstop offset='100%25' stop-color='%23130f1c'/%3E%3C/linearGradient%3E%3Cpattern id='grid' width='60' height='60' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 60 0 L 0 0 0 60' fill='none' stroke='%235cf28a' stroke-width='1' opacity='0.05'/%3E%3C/pattern%3E%3Cpattern id='dots' width='20' height='20' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='2' cy='2' r='1' fill='%23fce8a1' opacity='0.1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='1000' height='320' fill='url(%23bgH)'/%3E%3Crect width='1000' height='320' fill='url(%23grid)'/%3E%3Crect width='1000' height='320' fill='url(%23dots)'/%3E%3Cg transform='translate(500, 160) scale(1.5)'%3E%3Cpath d='M-50,0 C-50,-20 -30,-40 0,-40 C30,-40 50,-20 50,0 C50,20 40,30 25,30 C15,30 10,20 0,20 C-10,20 -15,30 -25,30 C-40,30 -50,20 -50,0 Z' fill='%2338255c' stroke='%235cf28a' stroke-width='3' opacity='0.8'/%3E%3Cpath d='M-30,-5 h5 v-5 h5 v5 h5 v5 h-5 v5 h-5 v-5 h-5 z' fill='%23221836' opacity='0.9'/%3E%3Ccircle cx='20' cy='-5' r='3' fill='%235cf28a' opacity='0.9'/%3E%3Ccircle cx='30' cy='5' r='3' fill='%23fce8a1' opacity='0.9'/%3E%3C/g%3E%3C/svg%3E";
 
     window.handlePosterError = function(img) {
@@ -1125,7 +1536,7 @@
         return String(str).replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
     }
 
-    const savedSortMode = localStorage.getItem('wishlistSortMode');
+    const savedSortMode = localStorage.getItem('gameSortMode');
     if (savedSortMode && document.querySelector(`#sortSelect option[value="${savedSortMode}"]`)) {
         document.getElementById('sortSelect').value = savedSortMode;
     }
@@ -1141,22 +1552,26 @@
 
     function toggleViewMode() {
         viewMode = viewMode === 'list' ? 'grid' : 'list';
-        localStorage.setItem('siteViewModeWishlist', viewMode);
+        localStorage.setItem('siteViewModeGames', viewMode);
         updateToggleButton();
         renderView();
     }
 
+    // Случайный выбор ТОЛЬКО из игр «В очереди» (с учётом флага исключения стримера)
     function openRandomGame() {
-        if (!currentViewData || currentViewData.length === 0) {
-            showToast('🎲 В вишлисте нет игр для случайного выбора!');
+        let pool = rawMoviesData.filter(m => m.status === 'В очереди');
+        if (randomExcludeStreamer && currentStreamerNick) {
+            const streamerLower = currentStreamerNick.toLowerCase();
+            pool = pool.filter(m => (m.requestedBy || '').replace('@', '').trim().toLowerCase() !== streamerLower);
+        }
+        if (pool.length === 0) {
+            showToast(randomExcludeStreamer
+                ? '🎲 В очереди нет зрительских игр для случайного выбора!'
+                : '🎲 В очереди сейчас нет игр для случайного выбора!');
             return;
         }
-        openModal(Math.floor(Math.random() * currentViewData.length));
-    }
-
-    function jumpToDiscountFilter() {
-        document.getElementById('sortSelect').value = 'discount';
-        applyFilters();
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
+        openModalByMovieObj(chosen);
     }
 
     function getSafePoster(url) { return (!url || url.includes('via.placeholder.com')) ? fallbackPosterUrl : url; }
@@ -1219,6 +1634,25 @@
         } catch (e) { }
     }
 
+    function stringToColor(str) {
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) hash = str.charCodeAt(i) + ((hash << 5) - hash);
+        const h = Math.abs(hash) % 360;
+        return `hsl(${h}, 70%, 75%)`;
+    }
+
+    function getRatingColor(rating) {
+        if (!rating) return 'var(--mint-main)';
+        const r = parseFloat(rating);
+        if (isNaN(r)) return 'var(--mint-main)';
+        let hue = ((r - 1) / 9) * 140;
+        if (hue < 0) hue = 0;
+        if (hue > 140) hue = 140;
+        return `hsl(${hue}, 80%, 65%)`;
+    }
+
+    function getInitials(name) { return (name || '??').replace('@', '').trim().substring(0, 1).toUpperCase(); }
+
     function parseDateObj(dateStr) {
         if (!dateStr || typeof dateStr !== 'string') return 0;
         const cleanDate = dateStr.split(' ')[0];
@@ -1227,50 +1661,55 @@
         return new Date(dmy[2], dmy[1] - 1, dmy[0]).getTime();
     }
 
-    function getNumericPriceUsd(priceStr) {
-        if (!priceStr || priceStr === "Неизвестно" || priceStr === "Цена не найдена") return Infinity;
-        const lower = priceStr.toLowerCase();
-        if (lower.includes('бесплатно') || lower.includes('free')) return 0;
-
-        const parts = priceStr.split('/').map(p => p.trim());
-        const extractNum = (token) => {
-            if (!token || token.includes('N/A')) return NaN;
-            const m = token.replace(/\u00A0/g, ' ').match(/[\d\s]+[,.]?\d*/);
-            if (!m) return NaN;
-            return parseFloat(m[0].replace(/\s/g, '').replace(',', '.'));
-        };
-
-        for (const p of parts) {
-            if (p.includes('$')) {
-                const v = extractNum(p);
-                if (!isNaN(v)) return v;
-            }
+    function filterStreamerQueue() {
+        if (!currentStreamerNick) return;
+        const uSel = document.getElementById('userFilter');
+        const sSel = document.getElementById('sortSelect');
+        if (uSel) {
+            const matchOpt = Array.from(uSel.options).find(o => o.value.replace('@', '').trim().toLowerCase() === currentStreamerNick.toLowerCase());
+            if (matchOpt) uSel.value = matchOpt.value;
         }
-        for (const p of parts) {
-            const v = extractNum(p);
-            if (isNaN(v)) continue;
-            if (p.includes('₽')) return v / 90;
-            if (p.includes('₴')) return v / 41;
-            if (p.includes('₸')) return v / 500;
-            return v;
+        if (sSel) {
+            const queueOpt = Array.from(sSel.options).find(o => o.value === 'waiting' || o.value === 'queue' || o.textContent.toLowerCase().includes('очереди'));
+            if (queueOpt) sSel.value = queueOpt.value;
         }
-        return Infinity;
+        applyFilters();
     }
 
     function renderStatsBar() {
         const bar = document.getElementById('statsBar');
         if (!bar || rawMoviesData.length === 0) return;
 
-        const total = rawMoviesData.length;
-        const withDiscount = rawMoviesData.filter(m => getDiscount(m) > 0).length;
-        const freeCount = rawMoviesData.filter(m => m.isFree === 'true' || (m.price || '').toLowerCase().includes('бесплатно')).length;
+        const streamerLower = currentStreamerNick ? currentStreamerNick.toLowerCase() : '';
+        const isStreamerOrder = (m) => streamerLower !== '' && (m.requestedBy || '').replace('@', '').trim().toLowerCase() === streamerLower;
 
-        let html = `<span class="stat-pill">💖 Всего игр: <strong>${total}</strong></span>`;
-        if (withDiscount > 0) {
-            html += `<span class="stat-pill discount-stat" onclick="jumpToDiscountFilter()" title="Показать игры со скидкой">🏷️ Со скидкой: <strong>${withDiscount}</strong></span>`;
+        const total = rawMoviesData.length;
+        const playing = rawMoviesData.filter(m => m.status === 'Играем').length;
+        const allQueued = rawMoviesData.filter(m => !m.status || m.status === 'В очереди');
+        const inQueueStreamer = allQueued.filter(m => isStreamerOrder(m)).length;
+        const inQueueViewers = allQueued.length - inQueueStreamer;
+        const completed = rawMoviesData.filter(m => m.status === 'Пройдено').length;
+        const dropped = rawMoviesData.filter(m => m.status === 'Бросила' || m.status === 'Брошено').length;
+        const tried = rawMoviesData.filter(m => m.status === 'Попробовала').length;
+        const inTop = rawMoviesData.filter(m => m.isTop === true).length;
+
+        let html = `<span class="stat-pill">🎮 Всего: <strong>${total}</strong></span>`;
+        if (playing > 0) {
+            html += `<span class="stat-pill" style="border-color: rgba(255, 215, 0, 0.35);">▶️ Играем: <strong style="color: #ffd700;">${playing}</strong></span>`;
         }
-        if (freeCount > 0) {
-            html += `<span class="stat-pill">🎁 Бесплатных: <strong>${freeCount}</strong></span>`;
+        html += `<span class="stat-pill">📌 В очереди: <strong>${inQueueViewers}</strong></span>`;
+        if (inQueueStreamer > 0) {
+            html += `<span class="stat-pill" style="border-color: rgba(255, 143, 163, 0.45); cursor: pointer;" onclick="filterStreamerQueue()" title="Показать очередь от ${escapeHTML(currentStreamerNick)}">💖 От стримера: <strong style="color: var(--cute-pink);">${inQueueStreamer}</strong></span>`;
+        }
+        html += `<span class="stat-pill">🏁 Пройдено: <strong>${completed}</strong></span>`;
+        if (dropped > 0) {
+            html += `<span class="stat-pill" style="border-color: rgba(255, 74, 74, 0.4);">🛑 Брошено: <strong style="color: #ff6b6b;">${dropped}</strong></span>`;
+        }
+        if (tried > 0) {
+            html += `<span class="stat-pill" style="border-color: rgba(192, 132, 252, 0.4);">👀 Пробовала: <strong style="color: #d8b4fe;">${tried}</strong></span>`;
+        }
+        if (inTop > 0) {
+            html += `<span class="stat-pill top-pill" onclick="openTopsModal()" title="Открыть мои топы">👑 В топе: <strong>${inTop}</strong></span>`;
         }
         bar.innerHTML = html;
         bar.style.display = 'flex';
@@ -1279,71 +1718,58 @@
     async function loadMovies() {
         const renderArea = document.getElementById('render-area');
         try {
-            const response = await fetch('Wishlist.json?t=' + new Date().getTime());
+            const response = await fetch('RequestedGames.json?t=' + new Date().getTime());
             if (!response.ok) throw new Error();
             const data = await response.json();
             rawMoviesData = [];
 
-            let meta = {};
-            let items = [];
-            if (Array.isArray(data)) {
-                items = data;
-            } else if (typeof data === 'object' && data !== null) {
-                meta = data._metadata_ || {};
-                items = Array.isArray(data.games) ? data.games : (Array.isArray(data.items) ? data.items : []);
-            }
-
+            const meta = (data && data._metadata_) ? data._metadata_ : {};
             currentStreamerNick = (meta.streamer || '').replace('@', '').trim();
+
             if (typeof meta.showRandomBtn === 'boolean') showRandomBtn = meta.showRandomBtn;
+            if (typeof meta.randomExcludeStreamer === 'boolean') randomExcludeStreamer = meta.randomExcludeStreamer;
 
             const randomBtnEl = document.getElementById('randomGameBtn');
             if (randomBtnEl) randomBtnEl.style.display = showRandomBtn ? 'inline-flex' : 'none';
 
-            if (meta.gamesUrl) {
-                const backBtn = document.getElementById('backLinkBtn');
-                if (backBtn) backBtn.href = meta.gamesUrl;
+            if (meta.wishlistUrl) {
+                const wlBtn = document.getElementById('wishlistLinkBtn');
+                if (wlBtn) wlBtn.href = meta.wishlistUrl;
             }
-
-            activeDonateLinks = [];
-            DONATE_SLOTS.forEach(def => {
-                const url = (meta[def.urlKey] || '').trim();
-                if (url) {
-                    const customName = (meta[def.nameKey] || '').trim();
-                    activeDonateLinks.push({
-                        slot: def.slot,
-                        url: url,
-                        label: customName || def.defaultLabel,
-                        iconGrid: def.iconGrid,
-                        iconSmall: def.iconSmall
-                    });
-                }
-            });
-
-            const modalDonEl = document.getElementById('modalDonateButtons');
-            if (modalDonEl) {
-                if (activeDonateLinks.length > 0) {
-                    modalDonEl.innerHTML = buildDonateButtons('modal');
-                    modalDonEl.style.display = 'flex';
-                } else {
-                    modalDonEl.innerHTML = '';
-                    modalDonEl.style.display = 'none';
-                }
+            if (meta.listsUrl) {
+                const bkBtn = document.getElementById('backToListsBtn');
+                if (bkBtn) bkBtn.href = meta.listsUrl;
             }
 
             loadCreatorAvatars(currentStreamerNick);
 
-            items.forEach(movie => {
-                const cleanReq = movie.dateRequested ? movie.dateRequested.split(' ')[0] : '';
-                rawMoviesData.push({ ...movie, dateRequested: cleanReq, parsedDate: parseDateObj(movie.dateRequested) });
-            });
-
+            if (Array.isArray(data)) {
+                data.forEach(movie => {
+                    const cleanReq = movie.dateRequested ? movie.dateRequested.split(' ')[0] : '';
+                    const cleanWatch = movie.dateWatched ? movie.dateWatched.split(' ')[0] : '';
+                    rawMoviesData.push({ ...movie, requestedBy: movie.requestedBy || 'Аноним', dateRequested: cleanReq, dateWatched: cleanWatch, parsedDate: parseDateObj(movie.dateRequested) });
+                });
+            } else if (typeof data === 'object' && data !== null) {
+                for (const user in data) {
+                    if (user === "_metadata_" || user === "_wishlist_") continue;
+                    if (Array.isArray(data[user])) {
+                        data[user].forEach(movie => {
+                            const cleanReq = movie.dateRequested ? movie.dateRequested.split(' ')[0] : '';
+                            const cleanWatch = movie.dateWatched ? movie.dateWatched.split(' ')[0] : '';
+                            rawMoviesData.push({ ...movie, requestedBy: user, dateRequested: cleanReq, dateWatched: cleanWatch, parsedDate: parseDateObj(movie.dateRequested) });
+                        });
+                    }
+                }
+            }
+            populateUserFilter();
+            updateTopsButton();
             renderStatsBar();
             updateToggleButton();
             applyFilters();
             checkHashDeepLink();
         } catch (error) {
             loadCreatorAvatars(currentStreamerNick);
-            renderArea.innerHTML = `<div style="text-align: center; padding: 60px; color: var(--mint-main); font-family: var(--font-text); font-weight: 700; font-size: 20px;">Вишлист пока недоступен (Ошибка)</div>`;
+            renderArea.innerHTML = `<div style="text-align: center; padding: 60px; color: var(--cute-pink); font-family: var(--font-text); font-weight: 700; font-size: 20px;">Игровые архивы пока недоступны (Ошибка)</div>`;
         }
     }
 
@@ -1352,41 +1778,101 @@
         const match = hash.match(/id=(\d+)/i);
         if (!match) return;
         const targetId = match[1];
-        const idx = currentViewData.findIndex(m => String(m.steamAppId || '') === targetId || String(m.id || '') === targetId);
-        if (idx !== -1) openModal(idx);
+        const found = rawMoviesData.find(m => String(m.steamAppId || '') === targetId || String(m.id || '') === targetId);
+        if (found) openModalByMovieObj(found);
+    }
+
+    function populateUserFilter() {
+        const filterEl = document.getElementById('userFilter');
+        if (!filterEl) return;
+        filterEl.innerHTML = '<option value="all">Все заказчики</option>';
+        const uniqueUsers = [...new Set(rawMoviesData.map(m => m.requestedBy))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+        uniqueUsers.forEach(u => {
+            const opt = document.createElement('option');
+            opt.value = u.toLowerCase();
+            opt.textContent = `✨ ${u.replace('@', '').trim()}`;
+            filterEl.appendChild(opt);
+        });
     }
 
     function applyFilters() {
         const searchQuery = normE(document.getElementById('searchInput').value.trim());
         let sortMode = document.getElementById('sortSelect').value;
-        localStorage.setItem('wishlistSortMode', sortMode);
+        const userFilterVal = document.getElementById('userFilter').value;
+        localStorage.setItem('gameSortMode', sortMode);
+
+        if (sortMode === 'oldest') sortMode = 'order';
 
         let filtered = [...rawMoviesData];
+        if (userFilterVal !== 'all') filtered = filtered.filter(m => m.requestedBy.toLowerCase() === userFilterVal);
         if (searchQuery !== '') {
             filtered = filtered.filter(m =>
                 normE(m.title).includes(searchQuery) ||
+                normE(m.requestedBy).includes(searchQuery) ||
                 normE(m.genres).includes(searchQuery) ||
                 normE(m.studios).includes(searchQuery) ||
                 String(m.steamAppId || '').includes(searchQuery)
             );
         }
 
-        if (sortMode === 'newest') {
-            filtered.sort((a, b) => b.parsedDate - a.parsedDate);
-        } else if (sortMode === 'oldest') {
-            filtered.sort((a, b) => a.parsedDate - b.parsedDate);
+        const orderSortFn = (a, b) => {
+            const getPriority = (status) => {
+                if (status === 'Играем') return 1;
+                if (status === 'В очереди') return 2;
+                return 3;
+            };
+            const priorityA = getPriority(a.status);
+            const priorityB = getPriority(b.status);
+
+            if (priorityA !== priorityB) return priorityA - priorityB;
+            if (priorityA === 1 || priorityA === 2) return a.parsedDate - b.parsedDate;
+
+            const parsedWatchA = parseDateObj(a.dateWatched);
+            const parsedWatchB = parseDateObj(b.dateWatched);
+            if (parsedWatchA !== parsedWatchB) return parsedWatchB - parsedWatchA;
+            return b.parsedDate - a.parsedDate;
+        };
+
+        const watchedDescSortFn = (a, b) => {
+            const watchA = parseDateObj(a.dateWatched);
+            const watchB = parseDateObj(b.dateWatched);
+            if (watchA !== watchB) return watchB - watchA;
+            return b.parsedDate - a.parsedDate;
+        };
+
+        if (sortMode === 'top') {
+            filtered = filtered.filter(m => m.isTop === true).sort((a, b) => {
+                const ra = getTopRank(a) || 999999;
+                const rb = getTopRank(b) || 999999;
+                if (ra !== rb) return ra - rb;
+                return b.parsedDate - a.parsedDate;
+            });
+        } else if (sortMode === 'rating_desc') {
+            const parseScore = (m) => {
+                if (!m.ourRating || m.ourRating === 'Без оценки') return -1;
+                const v = parseFloat(String(m.ourRating).replace(',', '.'));
+                return isNaN(v) ? -1 : v;
+            };
+            filtered = filtered.filter(m => parseScore(m) >= 0).sort((a, b) => {
+                const diff = parseScore(b) - parseScore(a);
+                return diff !== 0 ? diff : watchedDescSortFn(a, b);
+            });
+        } else if (sortMode === 'waiting') {
+            filtered = filtered.filter(m => m.status === 'В очереди' || m.status === 'Играем').sort(orderSortFn);
+        } else if (sortMode === 'watched') {
+            filtered = filtered.filter(m => m.status === 'Пройдено' || m.status === 'Брошено' || m.status === 'Бросила' || m.status === 'Попробовала').sort(watchedDescSortFn);
         } else if (sortMode === 'discount') {
             filtered = filtered.filter(m => getDiscount(m) > 0).sort((a, b) => getDiscount(b) - getDiscount(a));
-        } else if (sortMode === 'price_asc' || sortMode === 'price_desc') {
-            const isDesc = sortMode === 'price_desc';
-            filtered.sort((a, b) => {
-                let pa = getNumericPriceUsd(a.price);
-                let pb = getNumericPriceUsd(b.price);
-                if (pa === Infinity && pb === Infinity) return 0;
-                if (pa === Infinity) return 1;
-                if (pb === Infinity) return -1;
-                return isDesc ? pb - pa : pa - pb;
-            });
+        } else if (sortMode === 'auction') {
+            filtered = filtered.filter(m => m.isAuction === true).sort(orderSortFn);
+        } else if (sortMode === 'emotions') {
+            filtered = filtered.filter(m => m.cried === true || m.burned === true).sort(watchedDescSortFn);
+        } else if (sortMode === 'newest') {
+            filtered.sort((a, b) => b.parsedDate - a.parsedDate);
+        } else if (sortMode === 'date_asc') {
+            filtered.sort((a, b) => a.parsedDate - b.parsedDate);
+        } else {
+            filtered.sort(orderSortFn);
         }
 
         currentViewData = filtered;
@@ -1398,7 +1884,7 @@
         renderArea.innerHTML = '';
 
         if (currentViewData.length === 0) {
-            renderArea.innerHTML = '<div style="text-align: center; padding: 60px; font-size: 20px; color: var(--text-muted); font-family: var(--font-text); font-weight: 700;">✨ В вишлисте пусто ✨</div>';
+            renderArea.innerHTML = '<div style="text-align: center; padding: 60px; font-size: 20px; color: var(--text-muted); font-family: var(--font-text); font-weight: 700;">✨ В архивах пусто ✨</div>';
             return;
         }
 
@@ -1410,46 +1896,111 @@
         }
     }
 	function renderTableMode(renderArea) {
-        const hasDonate = activeDonateLinks.length > 0;
-        const donateHeaderHtml = hasDonate ? `<th class="col-donate">Донат</th>` : '';
-
         let tableHTML = `
             <table>
                 <thead>
                     <tr>
-                        <th class="col-poster">Постер</th>
-                        <th class="col-desc">Описание</th>
-                        <th class="col-date">Добавлено</th>
-                        <th class="col-price">Цены</th>
-                        <th class="col-links">Ссылки</th>
-                        ${donateHeaderHtml}
+                        <th style="width: 160px; min-width: 160px;">Постер</th>
+                        <th style="width: 100%;">Описание</th>
+                        <th style="width: 170px; min-width: 170px;">Заказал</th>
+                        <th style="width: 160px; min-width: 160px;">Цена</th>
+                        <th style="width: 150px; min-width: 150px;">Ссылки</th>
+                        <th style="width: 145px; min-width: 145px;">Статус</th>
                     </tr>
                 </thead>
                 <tbody id="table-body"></tbody>
             </table>`;
         renderArea.innerHTML = tableHTML;
         const tbody = document.getElementById('table-body');
+        const sortMode = document.getElementById('sortSelect').value;
 
         const tgIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`;
         const playIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`;
-        const donateButtonsHTML = hasDonate ? buildDonateButtons('table') : '';
 
         currentViewData.forEach((movie, index) => {
+            if (sortMode === 'order' && index > 0) {
+                const prevStatus = currentViewData[index - 1].status;
+                const currStatus = movie.status;
+                const getGroup = (s) => (s === 'Играем' || s === 'В очереди' ? 1 : 2);
+
+                if (getGroup(prevStatus) !== getGroup(currStatus)) {
+                    const dividerTr = document.createElement('tr');
+                    dividerTr.innerHTML = `
+                        <td colspan="6" style="padding: 30px 15px; cursor: default; border-bottom: 1px dashed rgba(92, 242, 138, 0.15);">
+                            <div style="display: flex; align-items: center; justify-content: center;">
+                                <div style="flex-grow: 1; height: 2px; background: linear-gradient(to right, transparent, var(--mint-main)); opacity: 0.3;"></div>
+                                <span style="padding: 0 20px; font-family: var(--font-title); font-size: 18px; font-weight: 700; color: var(--mint-main); text-shadow: 0 0 10px rgba(92, 242, 138, 0.5); text-transform: uppercase; letter-spacing: 2px;">✨ Пройдено / Брошено ✨</span>
+                                <div style="flex-grow: 1; height: 2px; background: linear-gradient(to left, transparent, var(--mint-main)); opacity: 0.3;"></div>
+                            </div>
+                        </td>`;
+                    tbody.appendChild(dividerTr);
+                }
+            }
+
+            const cleanNick = movie.requestedBy.replace('@', '').trim();
             const tr = document.createElement('tr');
             tr.className = 'movie-row';
             tr.onclick = () => openModal(index);
 
             const posterUrl = getSafePoster(movie.altPoster || movie.poster);
+            const isWatched = movie.status === "Пройдено";
+            const isDropped = movie.status === "Бросила" || movie.status === "Брошено";
+            const isTried = movie.status === "Попробовала";
+            const isPlaying = movie.status === "Играем";
+
+            let statusText = '';
+            if (isWatched) statusText = `<span class="badge-status">ПРОЙДЕНО</span>`;
+            else if (isDropped) statusText = `<span class="badge-status" style="background: #ff4a4a; color: #fff; box-shadow: 0 2px 8px rgba(255, 74, 74, 0.4);">БРОСИЛА</span>`;
+            else if (isTried) statusText = `<span class="badge-status" style="background: #c084fc; color: #130f1c; box-shadow: 0 2px 8px rgba(192, 132, 252, 0.45);">ПОПРОБОВАЛА</span>`;
+            else if (isPlaying) statusText = `<span class="badge-status" style="background: #ffd700; color: #130f1c; box-shadow: 0 2px 8px rgba(255, 219, 88, 0.4);">ИГРАЕМ</span>`;
+            else statusText = `<span class="badge-status" style="background: rgba(41, 128, 185, 0.9); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 4px 10px rgba(0,0,0,0.4);">В ОЧЕРЕДИ</span>`;
+
+            let watchedDetails = '';
+            const tRank = getTopRank(movie);
+            if (movie.isTop) {
+                watchedDetails += `<div class="date-badge top-rank-badge" style="margin-top: 0; width: fit-content; font-size: 13px; padding: 4px 12px;">👑 ${tRank > 0 ? 'ТОП #' + tRank : 'ТОП'}</div>`;
+            }
+
+            if ((isWatched || isDropped || isTried) && movie.dateWatched) {
+                watchedDetails += `<div class="date-badge" style="margin-top: 0; width: fit-content;">${movie.dateWatched.split(' ')[0]}</div>`;
+                if (movie.ourRating && movie.ourRating !== "Без оценки") {
+                    const parsedRating = parseFloat(movie.ourRating);
+                    if (parsedRating === 1000) {
+                        watchedDetails += `<div class="date-badge legendary-table-badge" style="margin-top: 0; width: fit-content; flex-direction: column; gap: 2px; padding: 4px 14px; line-height: 1.1;"><span style="font-size: 10px; text-transform: uppercase; opacity: 0.9;">Наша Оценка:</span><span style="font-size: 16px;">1000</span></div>`;
+                    } else {
+                        const rColor = getRatingColor(movie.ourRating);
+                        watchedDetails += `<div class="date-badge" style="margin-top: 0; width: fit-content; color: ${rColor}; border-color: ${rColor}; box-shadow: 0 0 10px rgba(0,0,0,0.5); padding: 5px 12px; flex-direction: column; align-items: center; gap: 3px; line-height: 1.1;"><span style="font-size: 10px; text-transform: uppercase; opacity: 0.8;">Наша Оценка:</span><span style="font-size: 15px; font-weight: 900;">${movie.ourRating}</span></div>`;
+                    }
+                }
+            }
+
+            let tagsDetails = '';
+            if (movie.difficulty) {
+                let diffColor = ''; let diffIcon = '<circle cx="12" cy="12" r="8" fill="currentColor"/>';
+                let diffText = '';
+                if (movie.difficulty === 'Легкая') { diffColor = 'var(--mint-main)'; diffText = 'На лёгком'; }
+                else if (movie.difficulty === 'Средняя') { diffColor = 'var(--warm-star)'; diffText = 'На среднем'; }
+                else if (movie.difficulty === 'Сложная') { diffColor = '#ff6b6b'; diffText = 'На сложном'; }
+                if (diffColor) {
+                    tagsDetails += `<div class="date-badge" style="margin-top: 0; width: fit-content; font-family: var(--font-text); font-size: 13px; color: ${diffColor}; border-color: ${diffColor}; box-shadow: 0 0 8px ${diffColor}40; gap: 3px; padding: 4px 11px 4px 9px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;">${diffIcon}</svg> ${diffText}</div>`;
+                }
+            }
+
+            if (movie.cried) tagsDetails += `<div class="date-badge" style="margin-top: 0; width: fit-content; font-family: var(--font-text); font-size: 13px; gap: 1px; padding: 5px 14px 5px 10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--mint-light)" stroke="var(--mint-light)" stroke-width="1" style="margin-right:4px;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg> Слёзы</div>`;
+            if (movie.burned) tagsDetails += `<div class="date-badge" style="margin-top: 0; width: fit-content; font-family: var(--font-text); font-size: 13px; color: #ff6b6b; border-color: #ff6b6b; box-shadow: 0 0 8px rgba(255,107,107,0.3);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> Сгорела</div>`;
+
+            if (tagsDetails) watchedDetails += `<div style="display:flex; flex-direction: column; align-items: center; gap:6px; margin-top:4px;">${tagsDetails}</div>`;
+            const watchedDateHTML = watchedDetails ? `<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px;">${watchedDetails}</div>` : '';
+
             const hasSteam = isValidSteamId(movie.steamAppId);
             const idBadge = hasSteam ? `<span class="outline-badge">ID: ${movie.steamAppId}</span>` : '';
             const mcBadge = (movie.metacriticScore && movie.metacriticScore !== 'Нет оценок') ? `<span class="outline-badge metacritic-badge">MC ${escapeHTML(movie.metacriticScore)}</span>` : '';
-
             const cleanTitle = escapeHTML(movie.title || 'Безымянный');
             const safeTitle = (movie.title || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
             const hasReview = hasVisibleReview(movie);
             const cleanReview = hasReview ? escapeHTML(movie.reviewText).replace(/\n/g, '<br>') : "";
-            const cleanOverview = escapeHTML(movie.overview || 'Описание утеряно...').replace(/&amp;quot;/g, '&quot;');
+            const cleanOverview = escapeHTML(movie.overview || 'Описание утеряно во времени...').replace(/&amp;quot;/g, '&quot;');
 
             let tabsHTML = `<div class="list-tabs-container">`;
             if (hasReview) tabsHTML += `<button class="list-tab-btn active" onclick="switchListTab(event, this, 'review')">✨ Отзыв</button>`;
@@ -1472,7 +2023,7 @@
 
             let steamButtonHTML = hasSteam
                 ? `<a href="https://store.steampowered.com/app/${movie.steamAppId}/" target="_blank" class="steam-link-btn" onclick="event.stopPropagation();"><svg class="steam-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 496 512" fill="currentColor" aria-hidden="true"><path d="M496 256c0 137-111 248-248 248-113.8 0-209.6-76.6-239-180.8l95.2 39.3c6.4 32.1 34.9 56.4 68.9 56.4 39.2 0 71.9-32.4 70.2-73.5l84.5-60.2c52.1 1.3 95.8-40.9 95.8-93.5 0-51.6-42-93.5-93.7-93.5s-93.7 42-93.7 93.5v1.2L176.6 279c-15.5-.9-30.7 3.4-43.5 12.1L0 236.1C10.2 108.4 117.1 8 247.6 8 384.8 8 496 119 496 256zM155.7 384.3l-30.5-12.6a52.79 52.79 0 0 0 27.2 25.8c26.9 11.2 57.8-1.6 69-28.4 5.4-13 5.5-27.3.1-40.3-5.4-13-15.5-23.2-28.5-28.6-12.9-5.4-26.7-5.2-38.9-.6l31.5 13c19.8 8.2 29.2 30.9 20.9 50.7-8.3 19.9-31 29.2-50.8 21zm173.8-129.9c-34.4 0-62.4-28-62.4-62.3s28-62.3 62.4-62.3 62.4 28 62.4 62.3-27.9 62.3-62.4 62.3zm.1-15.6c25.9 0 46.9-21 46.9-46.8 0-25.9-21-46.8-46.9-46.8s-46.9 21-46.9 46.8c.1 25.8 21.1 46.8 46.9 46.8z"/></svg> В Steam </a>`
-                : `<span style="color: var(--text-muted); font-size: 12px; font-weight: 700; padding: 6px 0; display: inline-block;">Нет в Steam</span>`;
+                : `<span style="color: var(--text-muted); font-size: 12px; font-weight: 700;">Нет в Steam</span>`;
 
             let tgButtonHTML = getMediaButtonHtml(movie, 'postUrl', hasReview ? 'ТГ ОТЗЫВ' : 'ТГ ПОСТ', 'tg-post', tgIcon, 'table');
             if (movie.reviewUrl && movie.reviewUrl !== movie.postUrl) {
@@ -1483,17 +2034,24 @@
             let boostyButtonHTML = getMediaButtonHtml(movie, 'boostyUrl', 'BOOSTY', 'boosty', playIcon, 'table');
             let ytButtonHTML = getMediaButtonHtml(movie, 'youtubeUrl', 'YOUTUBE', 'yt', playIcon, 'table');
 
+            const userColor = stringToColor(cleanNick);
+            let avatarMarkup = movie.userAvatar && movie.userAvatar.startsWith('http')
+                ? `<img src="${movie.userAvatar}" loading="lazy" class="req-avatar" alt="">`
+                : `<div class="req-avatar" style="background-color: ${userColor}; border-color: ${userColor};">${getInitials(cleanNick)}</div>`;
+
+            const auctionHTML = movie.isAuction ? `<div style="color: var(--warm-star); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800; margin-top: 8px;">✦ Аукцион ✦</div>` : '';
+
             const datePriceText = movie.datePriceUpdated ? movie.datePriceUpdated.split(' ')[0] : 'неизвестно';
-            const priceText = movie.price && movie.price !== "Неизвестно" ? movie.price : "Цена не найдена";
+            const priceText = movie.price && movie.price !== "Неизвестно" ? movie.price : "Цена скрыта";
             const disc = getDiscount(movie);
             const discBadgeTable = disc > 0 ? `<div class="discount-pill" style="margin-bottom: 6px;">-${disc}%</div>` : '';
 
-            let priceBadgesMarkup = '';
-            if (priceText !== "Цена не найдена") {
+            let tablePriceBadgesMarkup = '';
+            if (priceText !== "Цена скрыта") {
                 const prices = priceText.split('/').map(p => p.trim());
-                priceBadgesMarkup = prices.map(p => `<span class="price-badge" style="display: block; width: 78%; max-width: 125px; margin: 0 auto 4px auto; padding: 6px 4px; font-size: 14px; cursor: default;">${escapeHTML(p)}</span>`).join('');
+                tablePriceBadgesMarkup = prices.map(p => `<span class="price-badge" style="display: block; width: 75%; max-width: 120px; margin: 0 auto 4px auto; padding: 6px 4px; font-size: 14px; cursor: default; box-sizing: border-box;">${escapeHTML(p)}</span>`).join('');
             } else {
-                priceBadgesMarkup = `<span class="price-badge" style="display: block; width: 78%; max-width: 125px; margin: 0 auto 4px auto; opacity: 0.6; padding: 6px 4px; font-size: 14px; cursor: default;">Нет цены</span>`;
+                tablePriceBadgesMarkup = `<span class="price-badge" style="display: block; width: 75%; max-width: 120px; margin: 0 auto 4px auto; opacity: 0.6; padding: 6px 4px; font-size: 14px; cursor: default; box-sizing: border-box;">Нет цены</span>`;
             }
 
             const priceColumnHTML = `
@@ -1501,18 +2059,14 @@
                     <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 6px; text-align: center;">Обновлено:<br><span style="color: var(--mint-light); font-size: 12px;">${datePriceText}</span></div>
                     ${discBadgeTable}
                     <div style="width: 100%;">
-                        ${priceBadgesMarkup}
+                        ${tablePriceBadgesMarkup}
                     </div>
                 </div>
             `;
 
-            const donateCellHtml = hasDonate
-                ? `<td class="col-donate"><div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; height: 100%; padding-top: 10px; width: 100%;">${donateButtonsHTML}</div></td>`
-                : '';
-
             tr.innerHTML = `
-                <td class="col-poster"><div class="poster-wrapper"><img src="${posterUrl}" loading="lazy" onerror="handlePosterError(this)" alt=""></div></td>
-                <td class="col-desc">
+                <td><div class="poster-wrapper"><img src="${posterUrl}" loading="lazy" onerror="handlePosterError(this)" alt=""></div></td>
+                <td>
                     <div class="movie-info">
                         <div class="movie-header">
                             <span class="movie-title">${cleanTitle}</span>
@@ -1530,10 +2084,10 @@
                         ${overviewBlock}
                     </div>
                 </td>
-                <td class="col-date"><div style="display: flex; flex-direction: column; align-items: center; padding-top: 10px;">${movie.dateRequested ? `<div class="date-badge" style="margin-top: 0;">${movie.dateRequested}</div>` : ''}</div></td>
-                <td class="col-price"><div style="display: flex; flex-direction: column; align-items: center; padding-top: 10px; width: 100%;">${priceColumnHTML}</div></td>
-                <td class="col-links"><div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; height: 100%; padding-top: 10px; width: 100%;">${steamButtonHTML}${tgButtonHTML}${ytButtonHTML}${boostyButtonHTML}${tgRecButtonHTML}</div></td>
-                ${donateCellHtml}
+                <td style="vertical-align: top;"><div style="display: flex; flex-direction: column; align-items: center;"><div class="requester-badge" onclick="window.open('https://twitch.tv/${cleanNick}', '_blank'); event.stopPropagation();">${avatarMarkup}<span class="req-name">${cleanNick}</span></div>${movie.dateRequested ? `<div class="date-badge">${movie.dateRequested.split(' ')[0]}</div>` : ''}${auctionHTML}</div></td>
+                <td style="vertical-align: top;">${priceColumnHTML}</td>
+                <td style="vertical-align: top;"><div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 100%;">${steamButtonHTML}${tgButtonHTML}${tgRecButtonHTML}${boostyButtonHTML}${ytButtonHTML}</div></td>
+                <td style="vertical-align: top;"><div style="display: flex; flex-direction: column; align-items: center;">${statusText}${watchedDateHTML}</div></td>
             `;
             tbody.appendChild(tr);
         });
@@ -1543,28 +2097,89 @@
     function renderGridMode(renderArea) {
         const gridContainer = document.createElement('div');
         gridContainer.className = 'movies-grid';
+        const sortMode = document.getElementById('sortSelect').value;
 
-        const hasDonate = activeDonateLinks.length > 0;
+        const activeCount = currentViewData.filter(m => m.status === 'Играем' || m.status === 'В очереди').length;
+        const showDivider = activeCount >= 4;
+
         const tgIconGrid = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>`;
         const playIconGrid = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`;
-        const donateGridHtml = hasDonate ? `<div class="donate-buttons-grid">${buildDonateButtons('grid')}</div>` : '';
 
         currentViewData.forEach((movie, index) => {
+            if (sortMode === 'order' && index > 0 && showDivider) {
+                const prevStatus = currentViewData[index - 1].status;
+                const currStatus = movie.status;
+                const getGroup = (s) => (s === 'Играем' || s === 'В очереди' ? 1 : 2);
+
+                if (getGroup(prevStatus) !== getGroup(currStatus)) {
+                    const dividerDiv = document.createElement('div');
+                    dividerDiv.style.gridColumn = '1 / -1';
+                    dividerDiv.innerHTML = `
+                        <div style="width: 100%; border-top: 2px dashed rgba(92, 242, 138, 0.4); margin: 15px 0;"></div>
+                        <div style="display: flex; align-items: center; justify-content: center; margin: 10px 0;">
+                            <div style="flex-grow: 1; height: 2px; background: linear-gradient(to right, transparent, var(--mint-main)); opacity: 0.4;"></div>
+                            <span style="padding: 0 20px; font-family: var(--font-title); font-size: 20px; font-weight: 900; color: var(--mint-main); text-shadow: 0 0 15px rgba(92, 242, 138, 0.6); text-transform: uppercase; letter-spacing: 2px;">✨ Пройдено / Брошено ✨</span>
+                            <div style="flex-grow: 1; height: 2px; background: linear-gradient(to left, transparent, var(--mint-main)); opacity: 0.4;"></div>
+                        </div>
+                        <div style="width: 100%; border-bottom: 2px dashed rgba(92, 242, 138, 0.4); margin: 15px 0 25px 0;"></div>`;
+                    gridContainer.appendChild(dividerDiv);
+                }
+            }
+
+            const cleanNick = movie.requestedBy.replace('@', '').trim();
             const posterUrl = getSafePoster(movie.altPoster || movie.poster);
+
+            const isWatched = movie.status === "Пройдено";
+            const isDropped = movie.status === "Бросила" || movie.status === "Брошено";
+            const isTried = movie.status === "Попробовала";
+            const isPlaying = movie.status === "Играем";
             const cleanTitle = escapeHTML(movie.title || 'Безымянный');
             const safeTitle = (movie.title || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            const userColor = stringToColor(cleanNick);
 
-            const priceText = movie.price && movie.price !== "Неизвестно" ? movie.price : "Цена не найдена";
-            let priceBadgesMarkup = '';
-            if (priceText !== "Цена не найдена") {
-                const prices = priceText.split('/').map(p => p.trim());
-                priceBadgesMarkup = prices.map(p => `<span class="price-badge">${escapeHTML(p)}</span>`).join('');
-            } else {
-                priceBadgesMarkup = `<span class="price-badge" style="opacity: 0.6; width: 100%; flex: 1 1 100%; display: flex; align-items: center; justify-content: center;">Нет цены</span>`;
-            }
+            let statusMarkup = '';
+            if (isWatched) statusMarkup = `<div class="card-status">Пройдено</div>`;
+            else if (isDropped) statusMarkup = `<div class="card-status" style="background: #ff4a4a; color: #fff;">Бросила</div>`;
+            else if (isTried) statusMarkup = `<div class="card-status" style="background: #c084fc; color: #130f1c;">Попробовала</div>`;
+            else if (isPlaying) statusMarkup = `<div class="card-status" style="background: #ffd700; color: #130f1c;">Играем</div>`;
+            else statusMarkup = `<div class="card-status" style="background: rgba(41, 128, 185, 0.9); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3);">В очереди</div>`;
 
             const disc = getDiscount(movie);
             const discMarkup = disc > 0 ? `<div class="card-discount-badge">-${disc}%</div>` : '<div></div>';
+
+            let bottomBadges = '';
+            const tRank = getTopRank(movie);
+            if (movie.isTop) {
+                bottomBadges += `<div class="card-mini-badge top-rank-badge">👑 ${tRank > 0 ? 'ТОП #' + tRank : 'ТОП'}</div>`;
+            }
+
+            if (movie.difficulty) {
+                let diffClass = ''; let diffText = '';
+                if (movie.difficulty === 'Легкая') { diffClass = 'diff-easy'; diffText = 'На лёгком'; }
+                else if (movie.difficulty === 'Средняя') { diffClass = 'diff-med'; diffText = 'На среднем'; }
+                else if (movie.difficulty === 'Сложная') { diffClass = 'diff-hard'; diffText = 'На сложном'; }
+                if (diffClass) {
+                    bottomBadges += `<div class="card-mini-badge ${diffClass}"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 2px;"><circle cx="12" cy="12" r="8"/></svg>${diffText}</div>`;
+                }
+            }
+
+            if (movie.isAuction) bottomBadges += `<div class="card-mini-badge auction">✦ Аукцион ✦</div>`;
+            if (movie.cried) bottomBadges += `<div class="card-mini-badge cried"><svg width="14" height="14" viewBox="0 0 24 24" fill="#a0c4ff" stroke="#a0c4ff" stroke-width="1"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg> Слёзы</div>`;
+            if (movie.burned) bottomBadges += `<div class="card-mini-badge burned"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> Сгорела</div>`;
+
+            if ((isWatched || isDropped || isTried) && movie.ourRating && movie.ourRating !== "Без оценки") {
+                const rColor = getRatingColor(movie.ourRating);
+                bottomBadges += parseFloat(movie.ourRating) === 1000
+                    ? `<div class="card-mini-badge rating legendary-badge">Оценка: 1000</div>`
+                    : `<div class="card-mini-badge rating" style="color: ${rColor}; border-color: ${rColor}; padding: 3px 7px 3px 9px;">Оценка: ${movie.ourRating}</div>`;
+            }
+
+            let avatarMarkup = movie.userAvatar && movie.userAvatar.startsWith('http')
+                ? `<img src="${movie.userAvatar}" loading="lazy" class="card-user-avatar" alt="">`
+                : `<div class="card-user-avatar" style="background-color: ${userColor}; border-color: ${userColor}; color: var(--bg-deep); font-weight: 900;">${getInitials(cleanNick)}</div>`;
+
+            const hasBannedStudios = movie.studios && movie.studios.includes('🔴');
+            const bannedDotMarkup = hasBannedStudios ? `<div class="banned-dot" title="Запрещенная студия!"></div>` : '';
 
             let tgBtnMarkup = getMediaButtonHtml(movie, 'postUrl', hasVisibleReview(movie) ? 'Отзыв в Telegram' : 'Пост в Telegram', 'tg-post', tgIconGrid, 'grid');
             let tgReviewBtnMarkup = (movie.reviewUrl && movie.reviewUrl !== movie.postUrl) ? `
@@ -1589,12 +2204,7 @@
             card.innerHTML = `
                 <div class="card-top">
                     <img src="${posterUrl}" loading="lazy" class="card-poster" onerror="handlePosterError(this)" alt="">
-                    <div class="card-overlay">
-                        <div class="card-badges-top">
-                            ${discMarkup}
-                            <div></div>
-                        </div>
-                    </div>
+                    ${bannedDotMarkup}
                     <div class="card-actions-col">
                         <button class="card-copy-btn" onclick="copyMovieNameFromTable(event, '${safeTitle}', '${movie.year || ''}', this)" title="Скопировать название">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12.9V17.1C16 20.6 14.6 22 11.1 22H6.9C3.4 22 2 20.6 2 17.1V12.9C2 9.4 3.4 8 6.9 8H11.1C14.6 8 16 9.4 16 12.9Z"/><path d="M22 6.9V11.1C22 14.6 20.6 16 17.1 16H16V12.9C16 9.4 14.6 8 11.1 8H8V6.9C8 3.4 9.4 2 12.9 2H17.1C20.6 2 22 3.4 22 6.9Z"/></svg>
@@ -1605,9 +2215,16 @@
                         ${tgBtnMarkup}
                         ${tgReviewBtnMarkup}
                     </div>
+                    <div class="card-overlay">
+                        <div class="card-badges-top">
+                            ${discMarkup}
+                            ${statusMarkup}
+                        </div>
+                        <div class="card-bottom-badges">${bottomBadges}</div>
+                    </div>
                 </div>
                 <div class="card-content">
-                    <div class="card-title-container">
+                    <div class="card-title-container" style="margin-bottom: 4px;">
                         <h3 class="card-title-text resize-title">${cleanTitle}</h3>
                     </div>
 
@@ -1615,19 +2232,21 @@
                     <div style="font-family: var(--font-text); font-size: 11px; font-weight: 600; color: var(--text-muted); width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;" title="${escapeHTML(movie.genres || 'Нет жанра')}">${escapeHTML(movie.genres || 'Нет жанра')}</div>
                     <div style="width: 100%; border-bottom: 1px dashed rgba(92, 242, 138, 0.25); margin: 5px 0 8px 0;"></div>
 
-                    <div class="card-date-meta">
-                        <span>${movie.year || '----'}</span>
-                        ${gridSteamBtn ? `<span style="color: var(--mint-dark);">✧</span> ${gridSteamBtn}` : ''}
+                    <div style="margin-top: auto; width: 100%;">
+                        <div class="card-date-meta" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+                            <span>${movie.year || '----'}</span>
+                            ${gridSteamBtn ? `<span style="color: var(--mint-dark);">✧</span> ${gridSteamBtn}` : ''}
+                        </div>
+                        <div class="card-queue-box">
+                            <span class="card-queue-label">Заказ от</span>
+                            <div class="card-user-info-row">
+                                ${avatarMarkup}
+                                <span class="card-queue-name resize-username">${cleanNick}</span>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="card-price-box ${hasDonate ? 'has-donate' : ''}" style="margin-top: auto; align-items: stretch;">
-                        ${priceBadgesMarkup}
-                    </div>
-
-                    ${donateGridHtml}
                 </div>
             `;
-
             gridContainer.appendChild(card);
         });
 
@@ -1642,8 +2261,8 @@
                 titleEl.style.fontSize = currentSize + "px";
                 titleEl.style.whiteSpace = 'nowrap';
                 titleEl.style.display = 'block';
-                let minSize = window.innerWidth >= 2560 ? 20 : 18;
 
+                let minSize = window.innerWidth >= 2560 ? 20 : 18;
                 while (titleEl.scrollWidth > titleEl.clientWidth && currentSize > minSize) {
                     currentSize -= 1;
                     titleEl.style.fontSize = currentSize + "px";
@@ -1682,21 +2301,29 @@
                     titleEl.style.overflow = 'hidden';
                 }
             });
+
+            document.querySelectorAll('.resize-username').forEach(nameEl => {
+                let currentSize = 13;
+                nameEl.style.fontSize = currentSize + "px";
+                while (nameEl.scrollWidth > nameEl.clientWidth && currentSize > 8) {
+                    currentSize -= 0.5;
+                    nameEl.style.fontSize = currentSize + "px";
+                }
+            });
         }, 10);
     }
 
     window.addEventListener('resize', () => {
-        const isGridOnlyNow = window.innerWidth <= 1150;
-        if (isGridOnlyNow !== lastIsGridOnly) {
-            lastIsGridOnly = isGridOnlyNow;
-            renderView();
-        } else {
-            autoResizeTitles();
-        }
+        autoResizeTitles();
+        renderView();
     });
 
     function openModal(index) {
         const movie = currentViewData[index];
+        if (movie) openModalByMovieObj(movie);
+    }
+
+    function openModalByMovieObj(movie) {
         if (!movie) return;
         currentModalMovie = movie;
         const modal = document.getElementById('movieModal');
@@ -1733,7 +2360,6 @@
         titleEl.style.display = 'block';
 
         setTimeout(() => {
-            if (window.innerWidth <= 767) return;
             let currentSize = 34;
             while (titleEl.scrollWidth > titleEl.clientWidth && currentSize > 18) {
                 currentSize -= 1;
@@ -1786,7 +2412,7 @@
 
         badgesHtml += getMediaButtonHtml(movie, 'postUrl', hasVisibleReview(movie) ? 'ТГ ОТЗЫВ' : 'ТГ ПОСТ', 'tg-post', tgIconModal, 'modal');
         if (movie.reviewUrl && movie.reviewUrl !== movie.postUrl) {
-            badgesHtml += `<a href="${movie.reviewUrl}" target="_blank" class="outline-badge tg-modal-badge review-link" onclick="event.stopPropagation();">${tgIconModal} ТГ ОТЗЫВ</a>`;
+            badgesHtml += `<a href="${movie.reviewUrl}" target="_blank" class="outline-badge tg-modal-badge review-link" onclick="event.stopPropagation();" title="Перейти к отзыву">${tgIconModal} ТГ ОТЗЫВ</a>`;
         }
 
         badgesHtml += getMediaButtonHtml(movie, 'youtubeUrl', 'YOUTUBE', 'yt', playIconModal, 'modal');
@@ -1812,7 +2438,8 @@
             reviewBlock.style.display = 'none';
         }
 
-        document.getElementById('modalOverview').innerHTML = escapeHTML(movie.overview || 'Данные об игре утеряны...').replace(/\n/g, '<br>');
+        const overviewText = movie.overview || 'Данные об игре утеряны...';
+        document.getElementById('modalOverview').innerHTML = escapeHTML(overviewText).replace(/\n/g, '<br>');
 
         const mediaCol = document.getElementById('modalMediaCol');
         const screenshotsWrapper = document.getElementById('modalScreenshotsWrapper');
@@ -1853,8 +2480,104 @@
 
         const dateReqEl = document.getElementById('modalDateReq');
         dateReqEl.innerHTML = movie.dateRequested
-            ? `<div class="modal-grid-box" style="margin-top: 0;">${movie.dateRequested}</div>`
+            ? `<div class="modal-grid-box">${movie.dateRequested.split(' ')[0]}</div>`
             : `<div class="grid-value" style="color: var(--text-muted); font-weight: normal;">Нет данных</div>`;
+
+        const dateWatchedEl = document.getElementById('modalDateWatched');
+        const isWatched = movie.status === "Пройдено";
+        const isDropped = movie.status === "Бросила" || movie.status === "Брошено";
+        const isTried = movie.status === "Попробовала";
+        const isPlaying = movie.status === "Играем";
+
+        document.getElementById('modalWatchedLabel').innerText = isDropped
+            ? 'День когда бросила'
+            : (isTried ? 'День когда попробовала' : 'День прохождения');
+
+        let statusTextHTML = '';
+        if (isWatched) {
+            statusTextHTML = `<span class="badge-status" style="margin:0; padding:6px 12px; font-size: 13px;">ПРОЙДЕНО</span>`;
+        } else if (isDropped) {
+            statusTextHTML = `<span class="badge-status" style="background: #ff4a4a; color: #fff; box-shadow: 0 4px 10px rgba(255, 74, 74, 0.4); margin:0; padding:6px 12px; font-size: 13px;">БРОСИЛА</span>`;
+        } else if (isTried) {
+            statusTextHTML = `<span class="badge-status" style="background: #c084fc; color: #130f1c; box-shadow: 0 4px 10px rgba(192, 132, 252, 0.45); margin:0; padding:6px 12px; font-size: 13px;">ПОПРОБОВАЛА</span>`;
+        } else if (isPlaying) {
+            statusTextHTML = `<span class="badge-status" style="background: #ffd700; color: #130f1c; box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4); margin:0; padding:6px 12px; font-size: 13px;">ИГРАЕМ</span>`;
+        } else {
+            statusTextHTML = `<span class="badge-status" style="background: rgba(41, 128, 185, 0.9); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 4px 10px rgba(0,0,0,0.4); margin:0; padding:6px 12px; font-size: 13px;">В ОЧЕРЕДИ</span>`;
+        }
+        document.getElementById('modalStatusLabel').innerHTML = statusTextHTML;
+
+        let dateHtml = '';
+        if (isPlaying) {
+            dateHtml = `<div class="modal-grid-box" style="background: rgba(34, 24, 54, 0.9); border-color: rgba(92, 242, 138, 0.2); color: #ffd700; margin-top: 0;">В процессе...</div>`;
+        } else if ((isWatched || isDropped || isTried) && movie.dateWatched) {
+            dateHtml = `<div class="modal-grid-box" style="margin-top: 0;">${movie.dateWatched.split(' ')[0]}</div>`;
+        } else {
+            dateHtml = `<div class="modal-grid-box" style="background: rgba(92,242,138,0.1); border-color: transparent; margin-top: 0;">Еще в очереди</div>`;
+        }
+        dateWatchedEl.innerHTML = `<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px;">${dateHtml}</div>`;
+
+        const tagsBlock = document.getElementById('modalTagsBlock');
+        const modalMainGrid = document.getElementById('modalMainGrid');
+        const statusCol = document.getElementById('modalStatusCol');
+        const dateWatchedCol = document.getElementById('modalDateWatchedCol');
+        let tagsHtml = '';
+
+        const tRank = getTopRank(movie);
+        if (movie.isTop) {
+            tagsHtml += `<div class="modal-grid-box top-rank-badge" style="margin-top: 0; padding: 5px 12px; font-size: 14px;">👑 ${tRank > 0 ? 'ТОП #' + tRank : 'В ТОПе'}</div>`;
+        }
+
+        if ((isWatched || isDropped || isTried) && movie.ourRating && movie.ourRating !== "Без оценки") {
+            const parsedRating = parseFloat(movie.ourRating);
+            if (parsedRating === 1000) {
+                tagsHtml += `<div class="modal-grid-box legendary-badge" style="margin-top: 0; padding: 4px 16px;"><span style="font-size: 10px; text-transform: uppercase; opacity: 0.9; margin-right: 4px;">Оценка:</span><span style="font-size: 16px;">1000</span></div>`;
+            } else {
+                const rColor = getRatingColor(movie.ourRating);
+                tagsHtml += `<div class="modal-grid-box" style="margin-top: 0; color: ${rColor}; border-color: ${rColor}; font-size: 14px; padding: 5px 7px 4px 8px;">Наша Оценка: ${movie.ourRating}</div>`;
+            }
+        }
+
+        if (movie.difficulty) {
+            let diffColor = ''; let diffIcon = '<circle cx="12" cy="12" r="8" fill="currentColor"/>';
+            let diffText = '';
+            if (movie.difficulty === 'Легкая') { diffColor = 'var(--mint-main)'; diffText = 'На лёгком'; }
+            else if (movie.difficulty === 'Средняя') { diffColor = 'var(--warm-star)'; diffText = 'На среднем'; }
+            else if (movie.difficulty === 'Сложная') { diffColor = '#ff6b6b'; diffText = 'На сложном'; }
+            if (diffColor) {
+                tagsHtml += `<div class="modal-grid-box" style="margin-top: 0; color: ${diffColor}; border-color: ${diffColor}; box-shadow: 0 0 8px ${diffColor}40; gap: 1px; padding: 4px 8px 5px 6px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;">${diffIcon}</svg> ${diffText}</div>`;
+            }
+        }
+
+        if (movie.cried) tagsHtml += `<div class="modal-grid-box" style="margin-top: 0; padding: 4px 8px 5px 6px; gap: 1px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--mint-light)" stroke="var(--mint-light)" stroke-width="1" style="margin-right: 4px;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg> Слёзы</div>`;
+        if (movie.burned) tagsHtml += `<div class="modal-grid-box" style="margin-top: 0; color: #ff6b6b; border-color: #ff6b6b; box-shadow: 0 0 8px rgba(255,107,107,0.3); gap: 1px; padding: 6px 9px 7px 6px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> Сгорела</div>`;
+
+        const tagsCol = document.getElementById('modalTagsColumn');
+        if (tagsHtml === '') {
+            tagsCol.style.display = 'none';
+            modalMainGrid.classList.remove('has-tags');
+            statusCol.classList.remove('border-right');
+            dateWatchedCol.classList.remove('border-right');
+        } else {
+            tagsCol.style.display = 'flex';
+            tagsBlock.innerHTML = tagsHtml;
+            modalMainGrid.classList.add('has-tags');
+            statusCol.classList.add('border-right');
+            dateWatchedCol.classList.add('border-right');
+        }
+
+        const cleanNick = movie.requestedBy.replace('@', '').trim();
+        const requesterEl = document.getElementById('modalRequesterBlock');
+        const userColor = stringToColor(cleanNick);
+        let avatarMarkup = movie.userAvatar && movie.userAvatar.startsWith('http')
+            ? `<img src="${movie.userAvatar}" class="req-avatar" style="width:32px; height:32px; border-width:2px; border-radius:50%; object-fit:cover; margin-right:10px;" alt="">`
+            : `<div class="req-avatar" style="width:32px; height:32px; font-size:14px; border-width:2px; background-color: ${userColor}; border-color: ${userColor}; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-right:10px; color:var(--bg-deep); font-weight:800;">${getInitials(cleanNick)}</div>`;
+
+        let reqInner = `<div class="modal-requester-link" onclick="window.open('https://twitch.tv/${cleanNick}', '_blank')">${avatarMarkup}<span class="name-text">${cleanNick}</span></div>`;
+        if (movie.isAuction) {
+            reqInner += `<div class="modal-grid-box" style="margin-top: 0; margin-bottom: 6px; color: var(--warm-star); border-color: var(--warm-star); background: rgba(34, 24, 54, 0.9); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 800;">✦ Аукцион ✦</div>`;
+        }
+        requesterEl.innerHTML = reqInner;
 
         const datePriceEl = document.getElementById('modalDatePrice');
         const priceEl = document.getElementById('modalPrice');
@@ -1888,7 +2611,7 @@
             modalPriceBadgesMarkup = `<span class="price-badge" style="flex: 0 0 auto; opacity: 0.6; padding: 6px 14px; font-size: 15px; cursor: default;">Нет цены</span>`;
         }
 
-        priceEl.innerHTML = `<div style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; margin-top: 4px;">${modalPriceBadgesMarkup}</div>`;
+        priceEl.innerHTML = `<div class="modal-prices-wrapper">${modalPriceBadgesMarkup}</div>`;
         priceNoticeEl.style.display = priceText.includes('~') ? 'block' : 'none';
 
         const titleForCmd = (movie.title || 'Безымянный').trim();
@@ -1927,10 +2650,9 @@
     document.body.appendChild(canvas);
 
     const ctx = canvas.getContext('2d');
-    let width = 0, height = 0, stars = [];
+    let width, height, stars = [];
 
     function initStars() {
-        if (window.innerWidth < 2560) return;
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
         stars = [];
@@ -1950,25 +2672,24 @@
     }
 
     function drawStars() {
-        if (window.innerWidth >= 2560 && stars.length > 0) {
-            ctx.clearRect(0, 0, width, height);
-            stars.forEach(star => {
-                ctx.beginPath();
-                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
-                ctx.fill();
+        ctx.clearRect(0, 0, width, height);
 
-                star.y -= star.velocity;
-                if (star.y < 0) {
-                    star.y = height;
-                    star.x = Math.random() * width;
-                }
+        stars.forEach(star => {
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
+            ctx.fill();
 
-                star.alpha += star.twinkleSpeed * star.fadeDir;
-                if (star.alpha <= 0.1) { star.alpha = 0.1; star.fadeDir = 1; }
-                else if (star.alpha >= 1) { star.alpha = 1; star.fadeDir = -1; }
-            });
-        }
+            star.y -= star.velocity;
+            if (star.y < 0) {
+                star.y = height;
+                star.x = Math.random() * width;
+            }
+
+            star.alpha += star.twinkleSpeed * star.fadeDir;
+            if (star.alpha <= 0.1) { star.alpha = 0.1; star.fadeDir = 1; }
+            else if (star.alpha >= 1) { star.alpha = 1; star.fadeDir = -1; }
+        });
         requestAnimationFrame(drawStars);
     }
 
