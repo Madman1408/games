@@ -1697,11 +1697,15 @@
         if (playing > 0) {
             html += `<span class="stat-pill" style="border-color: rgba(255, 215, 0, 0.35);">▶️ Играем: <strong style="color: #ffd700;">${playing}</strong></span>`;
         }
-        html += `<span class="stat-pill">📌 В очереди: <strong>${inQueueViewers}</strong></span>`;
+        if (inQueueViewers > 0) {
+            html += `<span class="stat-pill">📌 В очереди: <strong>${inQueueViewers}</strong></span>`;
+        }
         if (inQueueStreamer > 0) {
             html += `<span class="stat-pill" style="border-color: rgba(255, 143, 163, 0.45); cursor: pointer;" onclick="filterStreamerQueue()" title="Показать очередь от ${escapeHTML(currentStreamerNick)}">💖 От стримера: <strong style="color: var(--cute-pink);">${inQueueStreamer}</strong></span>`;
         }
-        html += `<span class="stat-pill">🏁 Пройдено: <strong>${completed}</strong></span>`;
+        if (completed > 0) {
+            html += `<span class="stat-pill">🏁 Пройдено: <strong>${completed}</strong></span>`;
+        }
         if (dropped > 0) {
             html += `<span class="stat-pill" style="border-color: rgba(255, 74, 74, 0.4);">🛑 Брошено: <strong style="color: #ff6b6b;">${dropped}</strong></span>`;
         }
