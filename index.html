@@ -1659,6 +1659,16 @@
         if (hue > 140) hue = 140;
         return `hsl(${hue}, 80%, 65%)`;
     }
+	
+	function getRatingTier(val) {
+        const n = parseFloat(String(val || '').replace(',', '.'));
+        if (isNaN(n)) return 'mid';
+        if (n === 1000) return 'legend';
+        if (n >= 8.5) return 'great';
+        if (n >= 7) return 'good';
+        if (n >= 5) return 'mid';
+        return 'low';
+    }
 
     function getInitials(name) { return (name || '??').replace('@', '').trim().substring(0, 1).toUpperCase(); }
 
@@ -1990,31 +2000,33 @@
 
             if ((isWatched || isDropped || isTried) && movie.dateWatched) {
                 watchedDetails += `<div class="date-badge" style="margin-top: 0; width: fit-content;">${movie.dateWatched.split(' ')[0]}</div>`;
-                if (movie.ourRating && movie.ourRating !== "Без оценки") {
-                    const parsedRating = parseFloat(movie.ourRating);
+				
+				if (movie.ourRating && movie.ourRating !== "Без оценки") {
+                    const parsedRating = parseFloat(String(movie.ourRating).replace(',', '.'));
+                    const rTier = getRatingTier(movie.ourRating);
                     if (parsedRating === 1000) {
-                        watchedDetails += `<div class="date-badge legendary-table-badge" style="margin-top: 0; width: fit-content; flex-direction: column; gap: 2px; padding: 4px 14px; line-height: 1.1;"><span style="font-size: 10px; text-transform: uppercase; opacity: 0.9;">Наша Оценка:</span><span style="font-size: 16px;">1000</span></div>`;
+                        watchedDetails += `<div class="date-badge our-rating-badge legendary-table-badge" data-tier="legend" style="margin-top: 0; width: fit-content; flex-direction: column; gap: 2px; padding: 4px 14px; line-height: 1.1;"><span class="rating-label" style="font-size: 10px; text-transform: uppercase; opacity: 0.9;">Наша Оценка:</span><span class="rating-val" style="font-size: 16px;">1000</span></div>`;
                     } else {
                         const rColor = getRatingColor(movie.ourRating);
-                        watchedDetails += `<div class="date-badge" style="margin-top: 0; width: fit-content; color: ${rColor}; border-color: ${rColor}; box-shadow: 0 0 10px rgba(0,0,0,0.5); padding: 5px 12px; flex-direction: column; align-items: center; gap: 3px; line-height: 1.1;"><span style="font-size: 10px; text-transform: uppercase; opacity: 0.8;">Наша Оценка:</span><span style="font-size: 15px; font-weight: 900;">${movie.ourRating}</span></div>`;
+                        watchedDetails += `<div class="date-badge our-rating-badge" data-tier="${rTier}" style="margin-top: 0; width: fit-content; color: ${rColor}; border-color: ${rColor}; box-shadow: 0 0 10px rgba(0,0,0,0.5); padding: 5px 12px; flex-direction: column; align-items: center; gap: 3px; line-height: 1.1;"><span class="rating-label" style="font-size: 10px; text-transform: uppercase; opacity: 0.8;">Наша Оценка:</span><span class="rating-val" style="font-size: 15px; font-weight: 900;">${escapeHTML(movie.ourRating)}</span></div>`;
                     }
                 }
             }
 
             let tagsDetails = '';
             if (movie.difficulty) {
-                let diffColor = ''; let diffIcon = '<circle cx="12" cy="12" r="8" fill="currentColor"/>';
+                let diffColor = ''; let diffCls = ''; let diffIcon = '<circle cx="12" cy="12" r="8" fill="currentColor"/>';
                 let diffText = '';
-                if (movie.difficulty === 'Легкая') { diffColor = 'var(--mint-main)'; diffText = 'На лёгком'; }
-                else if (movie.difficulty === 'Средняя') { diffColor = 'var(--warm-star)'; diffText = 'На среднем'; }
-                else if (movie.difficulty === 'Сложная') { diffColor = '#ff6b6b'; diffText = 'На сложном'; }
+                if (movie.difficulty === 'Легкая') { diffColor = 'var(--mint-main)'; diffCls = 'tag-diff-easy'; diffText = 'На лёгком'; }
+                else if (movie.difficulty === 'Средняя') { diffColor = 'var(--warm-star)'; diffCls = 'tag-diff-med'; diffText = 'На среднем'; }
+                else if (movie.difficulty === 'Сложная') { diffColor = '#ff6b6b'; diffCls = 'tag-diff-hard'; diffText = 'На сложном'; }
                 if (diffColor) {
-                    tagsDetails += `<div class="date-badge" style="margin-top: 0; width: fit-content; font-family: var(--font-text); font-size: 13px; color: ${diffColor}; border-color: ${diffColor}; box-shadow: 0 0 8px ${diffColor}40; gap: 3px; padding: 4px 11px 4px 9px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;">${diffIcon}</svg> ${diffText}</div>`;
+                    tagsDetails += `<div class="date-badge ${diffCls}" style="margin-top: 0; width: fit-content; font-family: var(--font-text); font-size: 13px; color: ${diffColor}; border-color: ${diffColor}; box-shadow: 0 0 8px ${diffColor}40; gap: 3px; padding: 4px 11px 4px 9px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;">${diffIcon}</svg> ${diffText}</div>`;
                 }
             }
 
-            if (movie.cried) tagsDetails += `<div class="date-badge" style="margin-top: 0; width: fit-content; font-family: var(--font-text); font-size: 13px; gap: 1px; padding: 5px 14px 5px 10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--mint-light)" stroke="var(--mint-light)" stroke-width="1" style="margin-right:4px;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg> Слёзы</div>`;
-            if (movie.burned) tagsDetails += `<div class="date-badge" style="margin-top: 0; width: fit-content; font-family: var(--font-text); font-size: 13px; color: #ff6b6b; border-color: #ff6b6b; box-shadow: 0 0 8px rgba(255,107,107,0.3);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> Сгорела</div>`;
+            if (movie.cried) tagsDetails += `<div class="date-badge tag-cried" style="margin-top: 0; width: fit-content; font-family: var(--font-text); font-size: 13px; gap: 1px; padding: 5px 14px 5px 10px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--mint-light)" stroke="var(--mint-light)" stroke-width="1" style="margin-right:4px;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg> Слёзы</div>`;
+            if (movie.burned) tagsDetails += `<div class="date-badge tag-burned" style="margin-top: 0; width: fit-content; font-family: var(--font-text); font-size: 13px; color: #ff6b6b; border-color: #ff6b6b; box-shadow: 0 0 8px rgba(255,107,107,0.3);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> Сгорела</div>`;
 
             if (tagsDetails) watchedDetails += `<div style="display:flex; flex-direction: column; align-items: center; gap:6px; margin-top:4px;">${tagsDetails}</div>`;
             const watchedDateHTML = watchedDetails ? `<div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 8px;">${watchedDetails}</div>` : '';
@@ -2196,9 +2208,10 @@
 
             if ((isWatched || isDropped || isTried) && movie.ourRating && movie.ourRating !== "Без оценки") {
                 const rColor = getRatingColor(movie.ourRating);
-                bottomBadges += parseFloat(movie.ourRating) === 1000
-                    ? `<div class="card-mini-badge rating legendary-badge">Оценка: 1000</div>`
-                    : `<div class="card-mini-badge rating" style="color: ${rColor}; border-color: ${rColor}; padding: 3px 7px 3px 9px;">Оценка: ${movie.ourRating}</div>`;
+                const rTier = getRatingTier(movie.ourRating);
+                bottomBadges += parseFloat(String(movie.ourRating).replace(',', '.')) === 1000
+                    ? `<div class="card-mini-badge rating our-rating-badge legendary-badge" data-tier="legend"><span class="rating-label">Оценка: </span><span class="rating-val">1000</span></div>`
+                    : `<div class="card-mini-badge rating our-rating-badge" data-tier="${rTier}" style="color: ${rColor}; border-color: ${rColor}; padding: 3px 7px 3px 9px;"><span class="rating-label">Оценка: </span><span class="rating-val">${escapeHTML(movie.ourRating)}</span></div>`;
             }
 
             let avatarMarkup = movie.userAvatar && movie.userAvatar.startsWith('http')
@@ -2556,28 +2569,29 @@
         }
 
         if ((isWatched || isDropped || isTried) && movie.ourRating && movie.ourRating !== "Без оценки") {
-            const parsedRating = parseFloat(movie.ourRating);
+            const parsedRating = parseFloat(String(movie.ourRating).replace(',', '.'));
+            const rTier = getRatingTier(movie.ourRating);
             if (parsedRating === 1000) {
-                tagsHtml += `<div class="modal-grid-box legendary-badge" style="margin-top: 0; padding: 4px 16px;"><span style="font-size: 10px; text-transform: uppercase; opacity: 0.9; margin-right: 4px;">Оценка:</span><span style="font-size: 16px;">1000</span></div>`;
+                tagsHtml += `<div class="modal-grid-box our-rating-badge legendary-badge" data-tier="legend" style="margin-top: 0; padding: 4px 16px;"><span class="rating-label" style="font-size: 10px; text-transform: uppercase; opacity: 0.9; margin-right: 4px;">Оценка:</span><span class="rating-val" style="font-size: 16px;">1000</span></div>`;
             } else {
                 const rColor = getRatingColor(movie.ourRating);
-                tagsHtml += `<div class="modal-grid-box" style="margin-top: 0; color: ${rColor}; border-color: ${rColor}; font-size: 14px; padding: 5px 7px 4px 8px;">Наша Оценка: ${movie.ourRating}</div>`;
+                tagsHtml += `<div class="modal-grid-box our-rating-badge" data-tier="${rTier}" style="margin-top: 0; color: ${rColor}; border-color: ${rColor}; font-size: 14px; padding: 5px 7px 4px 8px;"><span class="rating-label">Наша Оценка: </span><span class="rating-val">${escapeHTML(movie.ourRating)}</span></div>`;
             }
         }
 
         if (movie.difficulty) {
-            let diffColor = ''; let diffIcon = '<circle cx="12" cy="12" r="8" fill="currentColor"/>';
+            let diffColor = ''; let diffCls = ''; let diffIcon = '<circle cx="12" cy="12" r="8" fill="currentColor"/>';
             let diffText = '';
-            if (movie.difficulty === 'Легкая') { diffColor = 'var(--mint-main)'; diffText = 'На лёгком'; }
-            else if (movie.difficulty === 'Средняя') { diffColor = 'var(--warm-star)'; diffText = 'На среднем'; }
-            else if (movie.difficulty === 'Сложная') { diffColor = '#ff6b6b'; diffText = 'На сложном'; }
+            if (movie.difficulty === 'Легкая') { diffColor = 'var(--mint-main)'; diffCls = 'tag-diff-easy'; diffText = 'На лёгком'; }
+            else if (movie.difficulty === 'Средняя') { diffColor = 'var(--warm-star)'; diffCls = 'tag-diff-med'; diffText = 'На среднем'; }
+            else if (movie.difficulty === 'Сложная') { diffColor = '#ff6b6b'; diffCls = 'tag-diff-hard'; diffText = 'На сложном'; }
             if (diffColor) {
-                tagsHtml += `<div class="modal-grid-box" style="margin-top: 0; color: ${diffColor}; border-color: ${diffColor}; box-shadow: 0 0 8px ${diffColor}40; gap: 1px; padding: 4px 8px 5px 6px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;">${diffIcon}</svg> ${diffText}</div>`;
+                tagsHtml += `<div class="modal-grid-box ${diffCls}" style="margin-top: 0; color: ${diffColor}; border-color: ${diffColor}; box-shadow: 0 0 8px ${diffColor}40; gap: 1px; padding: 4px 8px 5px 6px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px;">${diffIcon}</svg> ${diffText}</div>`;
             }
         }
 
-        if (movie.cried) tagsHtml += `<div class="modal-grid-box" style="margin-top: 0; padding: 4px 8px 5px 6px; gap: 1px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--mint-light)" stroke="var(--mint-light)" stroke-width="1" style="margin-right: 4px;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg> Слёзы</div>`;
-        if (movie.burned) tagsHtml += `<div class="modal-grid-box" style="margin-top: 0; color: #ff6b6b; border-color: #ff6b6b; box-shadow: 0 0 8px rgba(255,107,107,0.3); gap: 1px; padding: 6px 9px 7px 6px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> Сгорела</div>`;
+        if (movie.cried) tagsHtml += `<div class="modal-grid-box tag-cried" style="margin-top: 0; padding: 4px 8px 5px 6px; gap: 1px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="var(--mint-light)" stroke="var(--mint-light)" stroke-width="1" style="margin-right: 4px;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg> Слёзы</div>`;
+        if (movie.burned) tagsHtml += `<div class="modal-grid-box tag-burned" style="margin-top: 0; color: #ff6b6b; border-color: #ff6b6b; box-shadow: 0 0 8px rgba(255,107,107,0.3); gap: 1px; padding: 6px 9px 7px 6px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> Сгорела</div>`;
 
         const tagsCol = document.getElementById('modalTagsColumn');
         if (tagsHtml === '') {
