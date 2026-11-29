@@ -387,12 +387,28 @@
         .tg-modal-badge.review-link:hover { background: var(--warm-star); color: var(--bg-deep); box-shadow: 0 0 10px rgba(252, 232, 161, 0.5); }
 
         .card-price-box {
-            display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin: 4px 0 0 0; padding: 10px 0 0 0;
+            display: flex; flex-wrap: wrap; gap: 6px; width: 100%; flex: 1 1 auto;
+            min-height: 78px; align-content: center;
+            margin: 4px 0 0 0; padding: 10px 0 0 0;
             border-top: 1px dashed rgba(92, 242, 138, 0.25);
         }
         .card-price-box.has-donate {
+            min-height: 88px;
             margin: 4px 0 12px 0; padding: 10px 0;
             border-bottom: 1px dashed rgba(92, 242, 138, 0.25);
+        }
+        .card-price-box.is-single {
+            align-content: stretch;
+            align-items: stretch;
+        }
+        .card-price-box.is-single .price-badge {
+            flex: 1 1 100%;
+            width: 100%;
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
         }
 
         .price-badge {
@@ -728,7 +744,6 @@
                     <select id="sortSelect" class="sort-select" onchange="applyFilters()">
                         <option value="newest">По дате добавления (Новые)</option>
                         <option value="oldest">По дате добавления (Старые)</option>
-                        <option value="discount">🏷️ Сейчас по скидке</option>
                         <option value="price_asc">По цене (Сначала дешевые)</option>
                         <option value="price_desc">По цене (Сначала дорогие)</option>
                     </select>
@@ -828,7 +843,7 @@
                                     <div class="modal-cmd-box">
                                         <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
                                             <span style="font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">
-                                                Команда обновления <span style="color: var(--warm-star); opacity: 0.9;">(писать в ЧАТ | Только для модераторов)</span>
+                                                Команда обновления цен <span style="color: var(--warm-star); opacity: 0.9;">(писать в ЧАТ | Только для модераторов)</span>
                                             </span>
                                             <code id="modalUpdateCmd" style="font-family: monospace; font-size: 13px; color: var(--mint-main); font-weight: bold;"></code>
                                         </div>
@@ -1277,7 +1292,7 @@
 
         let html = `<span class="stat-pill">💖 Всего игр: <strong>${total}</strong></span>`;
         if (withDiscount > 0) {
-            html += `<span class="stat-pill discount-stat" onclick="jumpToDiscountFilter()" title="Показать игры со скидкой">🏷️ Со скидкой: <strong>${withDiscount}</strong></span>`;
+            html += `<span class="stat-pill">🏷️ Со скидкой: <strong>${withDiscount}</strong></span>`;
         }
         if (freeCount > 0) {
             html += `<span class="stat-pill">🎁 Бесплатных: <strong>${freeCount}</strong></span>`;
@@ -1566,11 +1581,14 @@
 
             const priceText = movie.price && movie.price !== "Неизвестно" ? movie.price : "Цена не найдена";
             let priceBadgesMarkup = '';
+            let isSinglePrice = false;
             if (priceText !== "Цена не найдена") {
-                const prices = priceText.split('/').map(p => p.trim());
+                const prices = priceText.split('/').map(p => p.trim()).filter(Boolean);
+                isSinglePrice = prices.length <= 1;
                 priceBadgesMarkup = prices.map(p => `<span class="price-badge">${escapeHTML(p)}</span>`).join('');
             } else {
-                priceBadgesMarkup = `<span class="price-badge" style="opacity: 0.6; width: 100%; flex: 1 1 100%; display: flex; align-items: center; justify-content: center;">Нет цены</span>`;
+                isSinglePrice = true;
+                priceBadgesMarkup = `<span class="price-badge price-badge-empty" style="opacity: 0.6;">Нет цены</span>`;
             }
 
             const disc = getDiscount(movie);
@@ -1630,7 +1648,7 @@
                         ${gridSteamBtn ? `<span style="color: var(--mint-dark);">✧</span> ${gridSteamBtn}` : ''}
                     </div>
 
-                    <div class="card-price-box ${hasDonate ? 'has-donate' : ''}" style="margin-top: auto; align-items: stretch;">
+                    <div class="card-price-box ${hasDonate ? 'has-donate' : ''} ${isSinglePrice ? 'is-single' : ''}">
                         ${priceBadgesMarkup}
                     </div>
 
