@@ -3,9 +3,11 @@
     "streamer": "Cherteya",
     "lastUpdated": "27.11.2026 20:35",
     "isOnlineBtnVisible": true,
-    "showRandomBtn": true,
+    "showRandomBtn": false,
     "randomExcludeStreamer": false,
-    "hiddenSortFilters": [],
+    "hiddenSortFilters": [
+      "discount"
+    ],
     "wishlistUrl": "https://madman1408.github.io/wishlist/"
   },
   "cherteya": [
