@@ -1,7 +1,7 @@
 {
   "_metadata_": {
     "streamer": "Cherteya",
-    "lastUpdated": "01.12.2026 03:28",
+    "lastUpdated": "01.12.2026 03:37",
     "isOnlineBtnVisible": true,
     "showRandomBtn": false,
     "randomExcludeStreamer": false,
@@ -446,7 +446,6 @@
       "isAuction": false,
       "dateWatched": "20.08.2026",
       "datePriceUpdated": "01.12.2026",
-      "altPoster": "https://thelastdb.games/images/2026-07/c2f48a881f_photomaly-poster.jpg",
       "postUrl": "https://t.me/cherteyart/802",
       "originalPrice": "",
       "discountPercent": 0,
@@ -465,7 +464,11 @@
       "trailers": [
         "https://video.akamai.steamstatic.com/store_trailers/4286120/365867994/dbdcb161ef4e36b8f5d7d36eecbe22e0a3a6f18e/1784640438/hls_264_master.m3u8?t=1784643114",
         "https://video.akamai.steamstatic.com/store_trailers/4286120/276806109/de44fe049c2d46ccf92e96b7354a91145fa2f101/1780923748/hls_264_master.m3u8?t=1780927004"
-      ]
+      ],
+      "difficulty": "",
+      "isTop": false,
+      "topRank": 0,
+      "showReviewText": false
     },
     {
       "title": "Little Nightmares",
